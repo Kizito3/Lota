@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* NaijaBiz palette */
+  --emerald-900: #063d27;
+  --emerald-800: #0b5d3b;
+  --emerald-600: #14855a;
+  --emerald-100: #e3f1e8;
+  --gold-300: #ecc46b;
+  --offwhite: #f7f6f1;
+  --charcoal: #1c1f1d;
+
+  --radius: 0.75rem;
+
+  /* light mode */
+  --background: var(--offwhite);
+  --foreground: var(--charcoal);
+  --card: #ffffff;
+  --card-foreground: var(--charcoal);
+  --popover: #ffffff;
+  --popover-foreground: var(--charcoal);
+  --primary: var(--emerald-800);
+  --primary-foreground: #f7f6f1;
+  --secondary: #eceee8;
+  --secondary-foreground: var(--charcoal);
+  --muted: #efeee8;
+  --muted-foreground: #5c635e;
+  --accent: var(--emerald-100);
+  --accent-foreground: var(--emerald-900);
+  --destructive: #c2412d;
+  --warning: #a86a12;
+  --success: var(--emerald-600);
+  --border: #e4e2da;
+  --input: #d9d7ce;
+  --ring: var(--emerald-600);
+  --gold: var(--gold-300);
+}
+
+.dark {
+  --background: #0e1210;
+  --foreground: #eceee9;
+  --card: #151a17;
+  --card-foreground: #eceee9;
+  --popover: #151a17;
+  --popover-foreground: #eceee9;
+  --primary: #3fbf86;
+  --primary-foreground: #06170f;
+  --secondary: #1d2420;
+  --secondary-foreground: #eceee9;
+  --muted: #1b211e;
+  --muted-foreground: #9aa39d;
+  --accent: #173527;
+  --accent-foreground: #c9ecd9;
+  --destructive: #e5654f;
+  --warning: #e0a13a;
+  --success: #3fbf86;
+  --border: #262e2a;
+  --input: #2f3833;
+  --ring: #3fbf86;
+  --gold: #d9ad4f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --font-sans: var(--font-general-sans);
+  --font-general-sans: var(--font-general-sans);
+  --font-satoshi: var(--font-satoshi);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-general-sans);
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Lenis does the easing on marketing pages; native smooth scrolling would fight it. */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+}
+
+/* Headings: Bureau, with Fraunces supplying the characters Bureau lacks (₦, curly quotes, dashes). */
+@utility font-display {
+  font-family: var(--font-bureauserif), var(--font-fraunces), ui-serif, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Soft gradients used on marketing and auth panels. Pair with `grain` for texture. */
+@utility bg-grain-emerald {
+  background:
+    radial-gradient(60% 70% at 20% 20%, color-mix(in oklab, var(--gold) 70%, transparent) 0%, transparent 60%),
+    radial-gradient(70% 80% at 85% 75%, color-mix(in oklab, var(--emerald-600) 85%, transparent) 0%, transparent 65%),
+    linear-gradient(135deg, var(--emerald-800), var(--emerald-900));
+}
+
+@utility bg-grain-mint {
+  background:
+    radial-gradient(55% 60% at 25% 25%, color-mix(in oklab, var(--emerald-600) 55%, transparent) 0%, transparent 70%),
+    radial-gradient(60% 70% at 80% 80%, color-mix(in oklab, var(--gold) 45%, transparent) 0%, transparent 70%),
+    linear-gradient(160deg, #e6f2ea, #f3efe2);
+}
+
+@utility bg-grain-gold {
+  background:
+    radial-gradient(60% 65% at 75% 20%, color-mix(in oklab, var(--gold) 85%, transparent) 0%, transparent 70%),
+    radial-gradient(55% 60% at 20% 85%, color-mix(in oklab, var(--emerald-600) 40%, transparent) 0%, transparent 70%),
+    linear-gradient(200deg, #f7ecd2, #efe9dc);
+}
+
+/* Film-grain texture laid over a gradient. The element needs `position: relative`. */
+@utility grain {
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.35;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
