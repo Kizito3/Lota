@@ -2,7 +2,7 @@ import localFont from "next/font/local";
 import { Fraunces } from "next/font/google";
 
 /** Display serif for headings. One Regular weight; it has no ₦ sign, curly quotes or dashes. */
-export const bureau = localFont({
+export const bureauserif = localFont({
   src: [
     {
       path: "../assets/fonts/Bureauserif Regular/Bureauserif Regular.ttf",

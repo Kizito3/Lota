@@ -13,7 +13,7 @@ const Faq = () => {
           align="left"
           title={
             <>
-              Questions, <em className="italic text-primary">answered</em>
+              Questions, <span className="text-primary">answered</span>
             </>
           }
           description="Can't find what you're looking for? Start the free trial and look around. Nothing is charged."

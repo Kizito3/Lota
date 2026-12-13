@@ -28,7 +28,7 @@ const Problems = () => {
         eyebrow="Why NaijaBiz"
         title={
           <>
-            Running a business is hard. <em className="italic text-primary">Bookkeeping</em>{" "}
+            Running a business is hard. <span className="text-primary">Bookkeeping</span>{" "}
             shouldn&apos;t be.
           </>
         }

@@ -7,10 +7,10 @@ const FinalCta = () => {
     <section aria-labelledby="cta-heading" className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-28">
       <Reveal
         y={40}
-        className="grain relative overflow-hidden rounded-[2rem] bg-grain-emerald px-6 py-16 text-center text-primary-foreground sm:px-12 sm:py-24"
+        className="grain relative overflow-hidden rounded-4xl bg-grain-emerald px-6 py-16 text-center text-primary-foreground sm:px-12 sm:py-24"
       >
         <h2 id="cta-heading" className="mx-auto max-w-3xl font-display text-4xl leading-[1.05] sm:text-6xl">
-          Stop guessing. Start <em className="italic text-gold">knowing</em>.
+          Stop guessing. Start <span className="text-gold">knowing</span>.
         </h2>
         <p className="mx-auto mt-5 max-w-lg text-primary-foreground/80 sm:text-lg">
           Set up your business in a few minutes and see today&apos;s sales, stock and debts in one place.

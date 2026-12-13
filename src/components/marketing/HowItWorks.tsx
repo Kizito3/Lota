@@ -25,7 +25,7 @@ const HowItWorks = () => {
           eyebrow="How it works"
           title={
             <>
-              Up and running in <em className="italic text-primary">minutes</em>
+              Up and running in <span className="text-primary">minutes</span>
             </>
           }
           description="No training, no installation. If you can use WhatsApp, you can use NaijaBiz."
@@ -33,7 +33,7 @@ const HowItWorks = () => {
         <ol className="mt-14 grid gap-4 md:grid-cols-3">
           {STEPS.map((step, index) => (
             <Reveal key={step.title} as="li" delay={index * 0.12} className="rounded-3xl bg-card p-6 sm:p-8">
-              <span aria-hidden="true" className="font-display text-6xl italic text-primary">
+              <span aria-hidden="true" className="font-display text-6xl text-primary">
                 {index + 1}.
               </span>
               <h3 className="mt-4 font-display text-2xl leading-tight">{step.title}</h3>

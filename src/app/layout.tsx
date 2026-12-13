@@ -2,7 +2,7 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { AppProvider } from "@/contexts/AppContext";
-import { bureau, fraunces, generalSans, satoshi } from "@/library/fonts";
+import { bureauserif, fraunces, generalSans, satoshi } from "@/library/fonts";
 import { APP_NAME, SITE_DESCRIPTION, SITE_URL } from "@/constants";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function RootLayout({
     <html
       lang="en-NG"
       suppressHydrationWarning
-      className={`${generalSans.variable} ${satoshi.variable} ${bureau.variable} ${fraunces.variable} antialiased`}
+      className={`${generalSans.variable} ${satoshi.variable} ${bureauserif.variable} ${fraunces.variable} antialiased`}
     >
       <body>
         <AppProvider>{children}</AppProvider>

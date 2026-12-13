@@ -17,7 +17,7 @@ const Features = () => {
         eyebrow="Features"
         title={
           <>
-            Everything your shop needs, <em className="italic text-primary">in one place</em>
+            Everything your shop needs, <span className="text-primary">in one place</span>
           </>
         }
         description="Sales, stock, customers, expenses and staff, connected. Record something once and every report stays up to date."
