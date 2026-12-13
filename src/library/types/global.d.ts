@@ -11,6 +11,18 @@ declare global {
     data: T;
   };
 
+  /* server actions */
+  type ActionFieldError = { path: string; message: string };
+
+  type ActionFailure = {
+    success: false;
+    message: string;
+    errors?: ActionFieldError[];
+  };
+
+  /** What every server action returns: the data on success, a readable message on failure. */
+  type ActionResult<T> = { success: true; data: T } | ActionFailure;
+
   /* navigation */
   interface DashboardNavItem {
     label: string;

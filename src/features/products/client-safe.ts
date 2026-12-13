@@ -1,11 +1,7 @@
-import { HTTP_CLIENT } from "@/http/client";
-import { getBrowserAuthHeaders } from "@/library/auth/client";
+import { unwrapAction } from "@/library/action-result";
+import { createProductAction } from "./actions";
 
-export async function createProduct({ businessId, body }: CreateProductParams) {
-  const res = await HTTP_CLIENT.post<ApiResponse<CreatedProduct>, CreateProductBody>(
-    `/businesses/${businessId}/products`,
-    body,
-    { headers: await getBrowserAuthHeaders() },
-  );
-  return res.data;
+/** Browser-side wrapper around the product server action. A failed action throws an `ActionError`. */
+export async function createProduct(params: CreateProductParams) {
+  return unwrapAction(await createProductAction(params));
 }

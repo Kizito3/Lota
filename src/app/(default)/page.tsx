@@ -3,7 +3,6 @@ import HomePage from "@/components/marketing";
 import { FAQ_ITEMS } from "@/components/marketing/faq-items";
 import JsonLd from "@/components/ui/JsonLD";
 import { APP_NAME, SITE_DESCRIPTION, SITE_URL } from "@/constants";
-import { getPlans } from "@/features/plans/api";
 import { buildMetadata } from "@/library/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -13,9 +12,7 @@ export const metadata: Metadata = buildMetadata({
   type: "website",
 });
 
-export default async function Page() {
-  const plans = await getPlans();
-
+export default function Page() {
   return (
     <>
       <JsonLd
@@ -38,22 +35,6 @@ export default async function Page() {
               inLanguage: "en-NG",
             },
             {
-              "@type": "SoftwareApplication",
-              name: APP_NAME,
-              url: SITE_URL,
-              description: SITE_DESCRIPTION,
-              applicationCategory: "BusinessApplication",
-              operatingSystem: "Web",
-              publisher: { "@id": `${SITE_URL}/#organization` },
-              offers: plans.map((plan) => ({
-                "@type": "Offer",
-                name: `${plan.name} plan`,
-                price: plan.priceMonthly,
-                priceCurrency: "NGN",
-                url: `${SITE_URL}/#pricing`,
-              })),
-            },
-            {
               "@type": "FAQPage",
               mainEntity: FAQ_ITEMS.map((item) => ({
                 "@type": "Question",
@@ -64,7 +45,7 @@ export default async function Page() {
           ],
         }}
       />
-      <HomePage plans={plans} />
+      <HomePage />
     </>
   );
 }

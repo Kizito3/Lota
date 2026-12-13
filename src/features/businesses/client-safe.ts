@@ -1,27 +1,16 @@
-import { HTTP_CLIENT } from "@/http/client";
-import { getBrowserAuthHeaders } from "@/library/auth/client";
+import { unwrapAction } from "@/library/action-result";
+import { completeOnboardingAction, createBusinessAction, updateBusinessAction } from "./actions";
+
+/** Browser-side wrappers around the business server actions. A failed action throws an `ActionError`. */
 
 export async function createBusiness(body: CreateBusinessBody) {
-  const res = await HTTP_CLIENT.post<ApiResponse<Business>, CreateBusinessBody>("/businesses", body, {
-    headers: await getBrowserAuthHeaders(),
-  });
-  return res.data;
+  return unwrapAction(await createBusinessAction(body));
 }
 
-export async function updateBusiness({ businessId, body }: UpdateBusinessParams) {
-  const res = await HTTP_CLIENT.patch<ApiResponse<Business>, UpdateBusinessBody>(
-    `/businesses/${businessId}`,
-    body,
-    { headers: await getBrowserAuthHeaders() },
-  );
-  return res.data;
+export async function updateBusiness(params: UpdateBusinessParams) {
+  return unwrapAction(await updateBusinessAction(params));
 }
 
 export async function completeOnboarding(businessId: string) {
-  const res = await HTTP_CLIENT.post<ApiResponse<Business>>(
-    `/businesses/${businessId}/onboarding/complete`,
-    {},
-    { headers: await getBrowserAuthHeaders() },
-  );
-  return res.data;
+  return unwrapAction(await completeOnboardingAction(businessId));
 }

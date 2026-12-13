@@ -22,9 +22,9 @@ const Hero = () => {
         <Reveal y={32}>
           <h1
             id="hero-heading"
-            className="mx-auto max-w-4xl font-display text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-[5.25rem]"
+            className="mx-auto max-w-3xl font-display text-[2.75rem] sm:text-6xl lg:text-[4.5rem]"
           >
-            Run your business smarter. Know your <em className="font-display italic text-primary">numbers</em>.
+            Run your business smarter. Know your <span className="font-display text-primary">numbers</span>.
           </h1>
         </Reveal>
         <Reveal delay={0.12}>
@@ -42,8 +42,7 @@ const Hero = () => {
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
           <Link
-            href="/#pricing"
-            scroll={false}
+            href="/pricing"
             className="inline-flex h-12 items-center rounded-full bg-secondary px-6 text-sm font-medium transition-colors hover:bg-secondary/70"
           >
             See pricing
@@ -58,7 +57,7 @@ const Hero = () => {
         <div className="absolute inset-x-0 top-0 h-[22rem] sm:h-[26rem]">
           <HeroRibbon />
         </div>
-        <div className="relative mx-auto max-w-5xl px-5 pt-28 sm:px-8 sm:pt-36">
+        <div className="relative mx-auto max-w-5xl px-5 pt-28 sm:px-8 sm:pt-10">
           <ScrollTilt>
             <ProductPreview />
           </ScrollTilt>

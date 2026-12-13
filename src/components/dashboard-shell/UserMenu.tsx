@@ -12,7 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { authClient, clearBrowserAuthToken } from "@/library/auth/client";
+import { authClient } from "@/library/auth/client";
 import { showError } from "@/library/toast";
 
 interface Props {
@@ -38,7 +38,6 @@ const UserMenu = ({ name, email }: Props) => {
       showError("We couldn't sign you out. Please try again.");
       return;
     }
-    clearBrowserAuthToken();
     router.replace("/login");
     router.refresh();
   };

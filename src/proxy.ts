@@ -9,5 +9,5 @@ export function proxy(request: NextRequest) {
 
 /** Protected routes: signed-out visitors are sent to /login. */
 export const config = {
-  matcher: ["/app", "/app/:path*", "/onboarding", "/onboarding/:path*"],
+  matcher: ["/app", "/app/:path*", "/onboarding", "/onboarding/:path*", "/admin", "/admin/:path*"],
 };
