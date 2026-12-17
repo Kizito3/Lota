@@ -10,3 +10,23 @@ const FORMATTER = new Intl.DateTimeFormat("en-NG", {
 export function formatDate(iso: string): string {
   return FORMATTER.format(new Date(iso));
 }
+
+/** "2026-12-17" plus 14 days is "2026-12-31". Works on calendar dates, so no time zone gets involved. */
+export function addDays(date: string, days: number): string {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
+}
+
+const DATE_TIME_FORMATTER = new Intl.DateTimeFormat("en-NG", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "Africa/Lagos",
+});
+
+/** "12 Dec 2026, 3:45 pm" in Nigerian time, from an ISO timestamp. */
+export function formatDateTime(iso: string): string {
+  return DATE_TIME_FORMATTER.format(new Date(iso));
+}

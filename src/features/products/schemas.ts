@@ -21,3 +21,27 @@ export const firstProductSchema = z.object({
 });
 
 export type FirstProductValues = z.infer<typeof firstProductSchema>;
+
+const optional = (schema: z.ZodString) => z.union([schema, z.literal("")]);
+
+export const productFormSchema = z.object({
+  name: z.string().trim().min(1, "Enter the product name.").max(160, "Keep the name under 160 characters."),
+  categoryId: z.string(),
+  sellingPrice: moneyField("selling price"),
+  costPrice: optional(moneyField("cost price")),
+  openingQuantity: optional(quantityField("quantity in stock")),
+  lowStockThreshold: optional(quantityField("low-stock level")),
+  unit: z.string().trim().max(20, "Keep the unit under 20 characters."),
+  sku: z.string().trim().max(64, "Keep the SKU under 64 characters."),
+  barcode: z.string().trim().max(64, "Keep the barcode under 64 characters."),
+  description: z.string().trim().max(2000, "Keep the description under 2000 characters."),
+});
+
+export type ProductFormValues = z.infer<typeof productFormSchema>;
+
+export const stockAdjustmentSchema = z.object({
+  quantity: quantityField("quantity"),
+  reason: z.string().trim().max(200, "Keep the reason under 200 characters."),
+});
+
+export type StockAdjustmentValues = z.infer<typeof stockAdjustmentSchema>;

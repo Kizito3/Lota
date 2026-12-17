@@ -37,6 +37,30 @@
   --input: #d9d7ce;
   --ring: var(--emerald-600);
   --gold: var(--gold-300);
+
+  /* Dashboard sidebar: deep green in light and dark mode. */
+  --sidebar: #102e26;
+  --sidebar-raised: #21453a;
+  --sidebar-foreground: #e1ede6;
+  --sidebar-muted: #a8c7b9;
+  --sidebar-active: #dce9d6;
+  --sidebar-active-foreground: #102e26;
+  --sidebar-brand: #bfd4ab;
+}
+
+/* The signed-in app wears a softer green-grey skin. Dark mode keeps the standard dark tokens. */
+html:not(.dark) .app-shell {
+  --background: #f5f7f3;
+  --foreground: #172923;
+  --muted-foreground: #52655d;
+  --border: #dfe7df;
+  --input: #cfd9cf;
+  --primary: #126045;
+  --secondary: #eef3ec;
+  --accent: #e5efe5;
+  --accent-foreground: #126045;
+  --highlight: #edf4e9;
+  --surface: #f0f4ef;
 }
 
 .dark {
@@ -85,6 +109,15 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-gold: var(--gold);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-raised: var(--sidebar-raised);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-active-foreground: var(--sidebar-active-foreground);
+  --color-sidebar-brand: var(--sidebar-brand);
+  --color-highlight: var(--highlight, var(--accent));
+  --color-surface: var(--surface, var(--muted));
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -100,6 +133,15 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+
+  /* Scrolling still works; the scrollbars are just not drawn. */
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
   }
 
   html,
@@ -121,6 +163,15 @@
   /* Lenis does the easing on marketing pages; native smooth scrolling would fight it. */
   html.lenis {
     scroll-behavior: auto;
+  }
+}
+
+/* Scrolls normally, but without drawing a scrollbar. Used on the sidebar menu. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
 

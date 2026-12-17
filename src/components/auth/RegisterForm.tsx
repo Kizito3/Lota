@@ -13,7 +13,12 @@ import { authClient } from "@/library/auth/client";
 import { showError } from "@/library/toast";
 import { registerSchema, type RegisterValues } from "@/features/auth/schemas";
 
-const RegisterForm = () => {
+interface Props {
+  /** Where to go after creating the account. Defaults to setting up a business. */
+  next?: string;
+}
+
+const RegisterForm = ({ next }: Props) => {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [verifyEmail, setVerifyEmail] = useState<string | null>(null);
@@ -43,7 +48,7 @@ const RegisterForm = () => {
       setVerifyEmail(values.email);
       return;
     }
-    router.replace("/onboarding");
+    router.replace(next ?? "/onboarding");
     router.refresh();
   };
 
@@ -59,7 +64,7 @@ const RegisterForm = () => {
           it to confirm your address, then sign in.
         </p>
         <Button asChild variant="outline" className="mt-2 h-11 rounded-full">
-          <Link href="/login">Go to sign in</Link>
+          <Link href={next ? `/login?next=${next}` : "/login"}>Go to sign in</Link>
         </Button>
       </div>
     );
@@ -121,7 +126,7 @@ const RegisterForm = () => {
 
       <p className="text-sm text-muted-foreground">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-primary underline-offset-4 hover:underline">
+        <Link href={next ? `/login?next=${next}` : "/login"} className="font-medium text-primary underline-offset-4 hover:underline">
           Sign in
         </Link>
       </p>

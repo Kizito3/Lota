@@ -29,6 +29,8 @@ declare global {
     href: string;
     icon: LucideIcon;
     roles: MemberRole[];
+    /** The sidebar heading the item sits under. */
+    group: "Workspace" | "Operations" | "Insights" | "Manage";
   }
 
   type RequestOptions<TBody = unknown> = {

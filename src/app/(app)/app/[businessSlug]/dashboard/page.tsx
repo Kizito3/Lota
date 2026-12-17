@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import Dashboard from "@/components/dashboard";
 import JsonLd from "@/components/ui/JsonLD";
 import { getBusinessBySlug } from "@/features/businesses/api";
-import { getDashboardSummary } from "@/features/dashboard/api";
+import { getDashboardInsights, getDashboardSummary } from "@/features/dashboard/api";
 import { buildMetadata } from "@/library/seo";
 import { SITE_URL } from "@/constants";
 
@@ -30,7 +30,7 @@ export default async function Page({ params }: Props) {
   const business = await getBusinessBySlug(businessSlug);
   if (!business) redirect("/app");
 
-  const summary = await getDashboardSummary(business.id);
+  const [summary, insights] = await Promise.all([getDashboardSummary(business.id), getDashboardInsights(business.id)]);
 
   return (
     <>
@@ -43,7 +43,7 @@ export default async function Page({ params }: Props) {
           url: `${SITE_URL}/app/${business.slug}/dashboard`,
         }}
       />
-      <Dashboard business={business} summary={summary} />
+      <Dashboard business={business} summary={summary} insights={insights} />
     </>
   );
 }

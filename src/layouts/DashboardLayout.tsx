@@ -1,6 +1,6 @@
-import { Badge } from "@/components/ui/badge";
 import Logo from "@/components/ui/Logo";
 import BusinessSwitcher from "@/components/dashboard-shell/BusinessSwitcher";
+import Breadcrumb from "@/components/dashboard-shell/Breadcrumb";
 import MobileNav from "@/components/dashboard-shell/MobileNav";
 import SidebarNav from "@/components/dashboard-shell/SidebarNav";
 import UserMenu from "@/components/dashboard-shell/UserMenu";
@@ -23,33 +23,38 @@ const DashboardLayout = ({ business, account, children }: Props) => {
   const current = { slug: business.slug, name: business.name, role: business.role };
 
   return (
-    <div className="min-h-dvh bg-background lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-dvh flex-col gap-6 border-r bg-background px-4 py-5 lg:flex">
-        <Logo href={`/app/${business.slug}/dashboard`} className="px-2" />
+    <div className="app-shell min-h-dvh bg-background text-foreground lg:grid lg:grid-cols-[14.5rem_minmax(0,1fr)] print:block">
+      <aside className="sticky top-0 hidden h-dvh flex-col gap-5 bg-sidebar px-4 pb-4 pt-5 lg:flex print:hidden">
+        <Logo href={`/app/${business.slug}/dashboard`} tone="onDark" className="px-2" />
         <BusinessSwitcher current={current} businesses={account.businesses} />
-        <SidebarNav slug={business.slug} role={business.role} />
+        <div className="-mx-1 no-scrollbar min-h-0 flex-1 overflow-y-auto px-1">
+          <SidebarNav slug={business.slug} role={business.role} />
+        </div>
         {business.plan ? (
-          <div className="mt-auto rounded-xl border bg-card p-3 text-sm">
-            <p className="font-medium">{business.plan.name} plan</p>
-            <p className="text-muted-foreground">{PLAN_STATUS_LABELS[business.plan.status]}</p>
+          <div className="grid gap-2 rounded-[10px] bg-sidebar-raised p-3">
+            <p className="text-[13px] font-semibold text-white">{business.plan.name} plan</p>
+            <p className="w-fit rounded-md bg-sidebar-active px-2.5 py-1 text-[11px] font-semibold text-sidebar-active-foreground">
+              {PLAN_STATUS_LABELS[business.plan.status]}
+            </p>
           </div>
         ) : null}
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-card px-4 sm:px-8 print:hidden">
           <MobileNav current={current} businesses={account.businesses} />
           <span className="truncate font-medium lg:hidden">{business.name}</span>
+          <Breadcrumb slug={business.slug} />
           <div className="ml-auto flex items-center gap-3">
             {business.plan?.status === "trialing" ? (
-              <Badge variant="secondary" className="hidden rounded-full sm:inline-flex">
+              <span className="hidden rounded-md bg-accent px-2.5 py-1 text-[11px] font-semibold text-accent-foreground sm:inline-flex">
                 {business.plan.name} · Free trial
-              </Badge>
+              </span>
             ) : null}
             <UserMenu name={account.profile.fullName} email={account.profile.email} />
           </div>
         </header>
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">{children}</main>
+        <main className="flex-1 px-4 py-6 sm:px-8 lg:py-7">{children}</main>
       </div>
     </div>
   );

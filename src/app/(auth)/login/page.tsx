@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LoginForm from "@/components/auth/LoginForm";
 import JsonLd from "@/components/ui/JsonLD";
+import { safeNextPath } from "@/library/next-path";
 import { buildMetadata } from "@/library/seo";
 import { APP_NAME, SITE_URL } from "@/constants";
 
@@ -13,7 +14,12 @@ export const metadata: Metadata = buildMetadata({
   noIndex: true,
 });
 
-export default function Page() {
+type Props = {
+  searchParams: Promise<{ next?: string }>;
+};
+
+export default async function Page({ searchParams }: Props) {
+  const { next } = await searchParams;
   return (
     <>
       <JsonLd
@@ -25,7 +31,7 @@ export default function Page() {
           url: `${SITE_URL}/login`,
         }}
       />
-      <LoginForm />
+      <LoginForm next={safeNextPath(next)} />
     </>
   );
 }

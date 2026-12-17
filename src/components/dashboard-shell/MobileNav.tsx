@@ -22,9 +22,9 @@ const MobileNav = ({ current, businesses }: Props) => {
           <Menu aria-hidden="true" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-72 gap-0 p-4">
+      <SheetContent side="left" className="no-scrollbar w-72 gap-0 overflow-y-auto border-sidebar-raised bg-sidebar p-4 text-sidebar-foreground [&>button]:text-sidebar-foreground">
         <SheetHeader className="p-0 pb-4">
-          <SheetTitle>Menu</SheetTitle>
+          <SheetTitle className="text-white">Menu</SheetTitle>
           <SheetDescription className="sr-only">Move between sections of your business.</SheetDescription>
         </SheetHeader>
         <div className="grid gap-5">
