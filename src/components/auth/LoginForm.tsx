@@ -83,7 +83,7 @@ const LoginForm = ({ next }: Props) => {
       </form>
 
       <p className="text-sm text-muted-foreground">
-        New to NaijaBiz?{" "}
+        New to LOTA?{" "}
         <Link href={next ? `/register?next=${next}` : "/register"} className="font-medium text-primary underline-offset-4 hover:underline">
           Create an account
         </Link>

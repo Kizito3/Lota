@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* NaijaBiz palette */
+  /* LOTA palette */
   --emerald-900: #063d27;
   --emerald-800: #0b5d3b;
   --emerald-600: #14855a;

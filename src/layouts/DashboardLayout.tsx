@@ -1,3 +1,4 @@
+import PlanBanner from "@/components/billing/PlanBanner";
 import Logo from "@/components/ui/Logo";
 import BusinessSwitcher from "@/components/dashboard-shell/BusinessSwitcher";
 import Breadcrumb from "@/components/dashboard-shell/Breadcrumb";
@@ -34,7 +35,7 @@ const DashboardLayout = ({ business, account, children }: Props) => {
           <div className="grid gap-2 rounded-[10px] bg-sidebar-raised p-3">
             <p className="text-[13px] font-semibold text-white">{business.plan.name} plan</p>
             <p className="w-fit rounded-md bg-sidebar-active px-2.5 py-1 text-[11px] font-semibold text-sidebar-active-foreground">
-              {PLAN_STATUS_LABELS[business.plan.status]}
+              {business.plan.writable ? PLAN_STATUS_LABELS[business.plan.status] : "Read-only"}
             </p>
           </div>
         ) : null}
@@ -46,7 +47,7 @@ const DashboardLayout = ({ business, account, children }: Props) => {
           <span className="truncate font-medium lg:hidden">{business.name}</span>
           <Breadcrumb slug={business.slug} />
           <div className="ml-auto flex items-center gap-3">
-            {business.plan?.status === "trialing" ? (
+            {business.plan?.status === "trialing" && business.plan.writable ? (
               <span className="hidden rounded-md bg-accent px-2.5 py-1 text-[11px] font-semibold text-accent-foreground sm:inline-flex">
                 {business.plan.name} · Free trial
               </span>
@@ -54,7 +55,10 @@ const DashboardLayout = ({ business, account, children }: Props) => {
             <UserMenu name={account.profile.fullName} email={account.profile.email} />
           </div>
         </header>
-        <main className="flex-1 px-4 py-6 sm:px-8 lg:py-7">{children}</main>
+        <main className="flex-1 px-4 py-6 sm:px-8 lg:py-7">
+          <PlanBanner business={business} />
+          {children}
+        </main>
       </div>
     </div>
   );

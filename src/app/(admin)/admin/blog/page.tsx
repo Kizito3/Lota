@@ -7,7 +7,7 @@ import { buildMetadata } from "@/library/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Blog posts",
-  description: "Write, publish and manage the NaijaBiz blog.",
+  description: "Write, publish and manage the LOTA blog.",
   path: "/admin/blog",
   type: "website",
   noIndex: true,

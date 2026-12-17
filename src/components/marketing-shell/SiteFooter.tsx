@@ -35,7 +35,7 @@ const SiteFooter = () => {
         </nav>
       </div>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 border-t px-5 py-6 text-xs text-muted-foreground sm:px-8">
-        <p>© NaijaBiz. Made for Nigerian businesses.</p>
+        <p>© LOTA. Made for Nigerian businesses.</p>
         <p>Prices in Nigerian Naira (₦).</p>
       </div>
     </footer>

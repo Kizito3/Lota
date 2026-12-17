@@ -6,7 +6,7 @@ import { getAccount } from "@/features/account/api";
 import { buildMetadata } from "@/library/seo";
 import { APP_NAME, SITE_URL } from "@/constants";
 
-const description = "Set up your business on NaijaBiz in a few short steps.";
+const description = "Set up your business on LOTA in a few short steps.";
 
 export const metadata: Metadata = buildMetadata({
   title: "Set up your business",

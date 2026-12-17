@@ -27,9 +27,9 @@ const Logo = ({ href = "/", className, tone = "default" }: Props) => {
           onDark && "size-8 rounded-lg bg-sidebar-brand text-xl text-sidebar",
         )}
       >
-        N
+        L
       </span>
-      <span className={cn("text-[1.05rem]", onDark && "text-xl font-bold")}>NaijaBiz</span>
+      <span className={cn("text-[1.05rem]", onDark && "text-xl font-bold")}>LOTA</span>
     </Link>
   );
 };

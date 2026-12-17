@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: business ? `${business.name} dashboard` : "Dashboard",
     description: business
       ? `Sales, stock and customer figures for ${business.name}.`
-      : "Your NaijaBiz business dashboard.",
+      : "Your LOTA business dashboard.",
     path: `/app/${businessSlug}/dashboard`,
     noIndex: true,
   });

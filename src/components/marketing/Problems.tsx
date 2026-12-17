@@ -25,7 +25,7 @@ const Problems = () => {
     <section aria-labelledby="problems-heading" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
       <SectionHeading
         id="problems-heading"
-        eyebrow="Why NaijaBiz"
+        eyebrow="Why LOTA"
         title={
           <>
             Running a business is hard. <span className="text-primary">Bookkeeping</span>{" "}

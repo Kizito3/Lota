@@ -1,6 +1,6 @@
-import { BarChart3, History, ClipboardList, FileText, LayoutDashboard, Package, UserCog, Settings, ShoppingCart, Truck, Users, Wallet } from "lucide-react";
+import { BarChart3, CreditCard, History, ClipboardList, FileText, LayoutDashboard, Package, UserCog, Settings, ShoppingCart, Truck, Users, Wallet } from "lucide-react";
 
-const APP_NAME = "NaijaBiz";
+const APP_NAME = "LOTA";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -83,6 +83,13 @@ const DASHBOARD_NAV: DashboardNavItem[] = [
     label: "Team",
     href: "/team",
     icon: UserCog,
+    group: "Manage",
+    roles: ["owner"],
+  },
+  {
+    label: "Billing",
+    href: "/billing",
+    icon: CreditCard,
     group: "Manage",
     roles: ["owner"],
   },

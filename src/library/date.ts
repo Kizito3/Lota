@@ -30,3 +30,8 @@ const DATE_TIME_FORMATTER = new Intl.DateTimeFormat("en-NG", {
 export function formatDateTime(iso: string): string {
   return DATE_TIME_FORMATTER.format(new Date(iso));
 }
+
+/** Whole days from now until an ISO timestamp, rounded up, never below zero. */
+export function daysUntil(iso: string): number {
+  return Math.max(0, Math.ceil((new Date(iso).getTime() - Date.now()) / 86_400_000));
+}

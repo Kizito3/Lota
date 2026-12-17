@@ -5,7 +5,7 @@ import { safeNextPath } from "@/library/next-path";
 import { buildMetadata } from "@/library/seo";
 import { APP_NAME, SITE_URL } from "@/constants";
 
-const description = "Sign in to NaijaBiz to manage your sales, stock, customers and staff.";
+const description = "Sign in to LOTA to manage your sales, stock, customers and staff.";
 
 export const metadata: Metadata = buildMetadata({
   title: "Sign in",
