@@ -10,10 +10,6 @@ export const metadata: Metadata = {
   applicationName: APP_NAME,
   title: APP_NAME,
   description: SITE_DESCRIPTION,
-  icons: {
-    icon: "favicon",
-    apple: "favicon",
-  },
 };
 
 export const viewport: Viewport = {
