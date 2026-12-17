@@ -4,7 +4,7 @@ declare global {
   /* http */
   type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
-  /** Every NaijaBiz API response is wrapped in this envelope. */
+  /** Every LOTA API response is wrapped in this envelope. */
   type ApiResponse<T> = {
     success: boolean;
     message: string;

@@ -28,7 +28,7 @@ const HowItWorks = () => {
               Up and running in <span className="text-primary">minutes</span>
             </>
           }
-          description="No training, no installation. If you can use WhatsApp, you can use NaijaBiz."
+          description="No training, no installation. If you can use WhatsApp, you can use LOTA."
         />
         <ol className="mt-14 grid gap-4 md:grid-cols-3">
           {STEPS.map((step, index) => (

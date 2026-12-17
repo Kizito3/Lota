@@ -21,4 +21,4 @@ This template provides a clean Next.js TypeScript setup by RM Studios.
 - ESLint setup
 
 Do remember to add .env to the .gitignore file after cloning.
-# NaijaBiz
+# LOTA

@@ -6,7 +6,7 @@ import { getPlans } from "@/features/plans/api";
 import { buildMetadata } from "@/library/seo";
 
 const description =
-  "Simple monthly prices in naira for NaijaBiz. Every plan starts with a 14-day free trial, with no card needed.";
+  "Simple monthly prices in naira for LOTA. Every plan starts with a 14-day free trial, with no card needed.";
 
 export const metadata: Metadata = buildMetadata({
   title: "Pricing",

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return buildMetadata({
     title: invite ? `Join ${invite.businessName}` : "Invitation",
-    description: "Accept your invitation to join a business on NaijaBiz.",
+    description: "Accept your invitation to join a business on LOTA.",
     path: `/join/${token}`,
     noIndex: true,
   });
@@ -36,7 +36,7 @@ export default async function Page({ params }: Props) {
           "@context": "https://schema.org",
           "@type": "WebPage",
           name: `Join ${invite.businessName} | ${APP_NAME}`,
-          description: "Accept your invitation to join a business on NaijaBiz.",
+          description: "Accept your invitation to join a business on LOTA.",
           url: `${SITE_URL}/join/${token}`,
         }}
       />

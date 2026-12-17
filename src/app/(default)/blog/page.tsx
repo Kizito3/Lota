@@ -10,7 +10,7 @@ type Props = {
 };
 
 const description =
-  "Practical advice on stock, sales, customer credit and growing a small business in Nigeria, from the NaijaBiz team.";
+  "Practical advice on stock, sales, customer credit and growing a small business in Nigeria, from the LOTA team.";
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const { page } = await searchParams;

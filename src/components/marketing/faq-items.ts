@@ -6,9 +6,9 @@ export const FAQ_ITEMS = [
       "No. You get 14 days of the Growth plan without entering any payment details. Choose a plan when the trial ends to keep going.",
   },
   {
-    question: "Can I use NaijaBiz on my phone?",
+    question: "Can I use LOTA on my phone?",
     answer:
-      "Yes. NaijaBiz works in the browser on any phone, tablet or laptop, so you and your staff can record sales from wherever you are.",
+      "Yes. LOTA works in the browser on any phone, tablet or laptop, so you and your staff can record sales from wherever you are.",
   },
   {
     question: "Can my staff use it without seeing everything?",

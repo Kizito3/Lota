@@ -22,6 +22,11 @@ declare global {
     maxProducts: number | null;
     maxStaff: number;
     features: string[];
+    /** False once the trial or subscription has lapsed: the business can look but not add records. */
+    writable: boolean;
+    trialEndsAt: string | null;
+    currentPeriodEnd: string | null;
+    cancelAtPeriodEnd: boolean;
   }
 
   interface Business {

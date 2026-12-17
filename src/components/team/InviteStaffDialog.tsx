@@ -109,7 +109,7 @@ const InviteStaffDialog = ({ businessId, initial, triggerLabel = "Invite staff",
                 {copied ? "Copied" : "Copy link"}
               </Button>
               <a
-                href={`https://wa.me/?text=${encodeURIComponent(`You are invited to join our business on NaijaBiz. Open this link and sign in with ${link.email}: ${link.url}`)}`}
+                href={`https://wa.me/?text=${encodeURIComponent(`You are invited to join our business on LOTA. Open this link and sign in with ${link.email}: ${link.url}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-11 items-center justify-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors hover:bg-secondary"

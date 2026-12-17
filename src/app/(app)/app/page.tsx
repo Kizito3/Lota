@@ -5,7 +5,7 @@ import { buildMetadata } from "@/library/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Your business",
-  description: "Opening your NaijaBiz dashboard.",
+  description: "Opening your LOTA dashboard.",
   path: "/app",
   noIndex: true,
 });

@@ -25,7 +25,7 @@ const RECENT = [
   { number: "SAL-000409", method: "Part paid", amount: "₦15,000" },
 ];
 
-/** An illustration of the NaijaBiz dashboard for the home page. The figures are examples. */
+/** An illustration of the LOTA dashboard for the home page. The figures are examples. */
 const ProductPreview = () => {
   return (
     <figure className="relative">
@@ -38,7 +38,7 @@ const ProductPreview = () => {
           <span className="size-2.5 rounded-full bg-border" />
           <span className="size-2.5 rounded-full bg-border" />
           <span className="ml-3 truncate rounded-full bg-secondary px-3 py-1 text-[11px] text-muted-foreground">
-            naijabiz.ng/app/mama-nkechi-provisions
+            lota.ng/app/mama-nkechi-provisions
           </span>
         </div>
 
@@ -120,7 +120,7 @@ const ProductPreview = () => {
         </div>
       </div>
       <figcaption className="sr-only">
-        The NaijaBiz dashboard: today&apos;s sales, money customers owe, low-stock products, a
+        The LOTA dashboard: today&apos;s sales, money customers owe, low-stock products, a
         weekly revenue chart and recent sales.
       </figcaption>
     </figure>
