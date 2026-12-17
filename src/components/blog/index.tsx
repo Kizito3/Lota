@@ -1,6 +1,6 @@
 import Reveal from "@/components/ui/Reveal";
 import FinalCta from "@/components/ui/FinalCta";
-import Pagination from "./Pagination";
+import Pagination from "@/components/ui/Pagination";
 import PostCard from "./PostCard";
 
 interface Props {

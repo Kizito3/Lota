@@ -45,8 +45,8 @@ const UserMenu = ({ name, email }: Props) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
-        <Avatar className="size-9">
-          <AvatarFallback className="bg-primary text-sm text-primary-foreground">{initials}</AvatarFallback>
+        <Avatar className="size-8">
+          <AvatarFallback className="bg-sidebar text-[11px] font-semibold text-white">{initials}</AvatarFallback>
         </Avatar>
         <span className="sr-only">Open account menu</span>
       </DropdownMenuTrigger>

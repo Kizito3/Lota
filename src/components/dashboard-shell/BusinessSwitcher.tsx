@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ChevronsUpDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,18 +27,18 @@ const initials = (name: string) =>
 const BusinessSwitcher = ({ current, businesses }: Props) => {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex w-full items-center gap-3 rounded-xl border bg-card p-2 text-left outline-none transition-colors hover:bg-secondary focus-visible:ring-[3px] focus-visible:ring-ring/50">
+      <DropdownMenuTrigger className="flex w-full items-center gap-2.5 rounded-[9px] bg-sidebar-raised p-2.5 text-left text-white outline-none transition-colors hover:bg-sidebar-raised/80 focus-visible:ring-2 focus-visible:ring-sidebar-brand">
         <span
           aria-hidden="true"
-          className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-sm font-medium text-accent-foreground"
+          className="grid size-[31px] shrink-0 place-items-center rounded-[7px] bg-sidebar-active text-[11px] font-semibold text-sidebar-active-foreground"
         >
           {initials(current.name)}
         </span>
         <span className="grid min-w-0 flex-1">
-          <span className="truncate text-sm font-medium">{current.name}</span>
-          <span className="truncate text-xs text-muted-foreground">{ROLE_LABELS[current.role]}</span>
+          <span className="truncate text-xs font-semibold">{current.name}</span>
+          <span className="truncate text-[11px] text-sidebar-muted">{ROLE_LABELS[current.role]}</span>
         </span>
-        <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <ChevronDown className="size-[15px] shrink-0 text-sidebar-muted" aria-hidden="true" />
         <span className="sr-only">Switch business</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-64">

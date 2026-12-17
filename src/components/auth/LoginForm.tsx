@@ -13,7 +13,12 @@ import { authClient } from "@/library/auth/client";
 import { showError } from "@/library/toast";
 import { loginSchema, type LoginValues } from "@/features/auth/schemas";
 
-const LoginForm = () => {
+interface Props {
+  /** Where to go after signing in. Defaults to the dashboard. */
+  next?: string;
+}
+
+const LoginForm = ({ next }: Props) => {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const {
@@ -36,7 +41,7 @@ const LoginForm = () => {
       showError(error.message ?? "Those details didn't work. Check them and try again.");
       return;
     }
-    router.replace("/app");
+    router.replace(next ?? "/app");
     router.refresh();
   };
 
@@ -79,7 +84,7 @@ const LoginForm = () => {
 
       <p className="text-sm text-muted-foreground">
         New to NaijaBiz?{" "}
-        <Link href="/register" className="font-medium text-primary underline-offset-4 hover:underline">
+        <Link href={next ? `/register?next=${next}` : "/register"} className="font-medium text-primary underline-offset-4 hover:underline">
           Create an account
         </Link>
       </p>

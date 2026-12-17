@@ -1,4 +1,4 @@
-import { LayoutDashboard, Settings } from "lucide-react";
+import { BarChart3, History, ClipboardList, FileText, LayoutDashboard, Package, UserCog, Settings, ShoppingCart, Truck, Users, Wallet } from "lucide-react";
 
 const APP_NAME = "NaijaBiz";
 
@@ -13,12 +13,84 @@ const DASHBOARD_NAV: DashboardNavItem[] = [
     label: "Dashboard",
     href: "/dashboard",
     icon: LayoutDashboard,
+    group: "Workspace",
     roles: ["owner", "manager", "cashier", "inventory_manager"],
+  },
+  {
+    label: "Sales",
+    href: "/sales",
+    icon: ShoppingCart,
+    group: "Workspace",
+    roles: ["owner", "manager", "cashier"],
+  },
+  {
+    label: "Invoices",
+    href: "/invoices",
+    icon: FileText,
+    group: "Workspace",
+    roles: ["owner", "manager", "cashier"],
+  },
+  {
+    label: "Customers",
+    href: "/customers",
+    icon: Users,
+    group: "Workspace",
+    roles: ["owner", "manager", "cashier"],
+  },
+  {
+    label: "Inventory",
+    href: "/inventory",
+    icon: Package,
+    group: "Operations",
+    roles: ["owner", "manager", "cashier", "inventory_manager"],
+  },
+  {
+    label: "Suppliers",
+    href: "/suppliers",
+    icon: Truck,
+    group: "Operations",
+    roles: ["owner", "manager", "inventory_manager"],
+  },
+  {
+    label: "Purchases",
+    href: "/purchases",
+    icon: ClipboardList,
+    group: "Operations",
+    roles: ["owner", "manager", "inventory_manager"],
+  },
+  {
+    label: "Expenses",
+    href: "/expenses",
+    icon: Wallet,
+    group: "Operations",
+    roles: ["owner", "manager"],
+  },
+  {
+    label: "Reports",
+    href: "/reports",
+    icon: BarChart3,
+    group: "Insights",
+    roles: ["owner", "manager"],
+  },
+  {
+    label: "Activity",
+    href: "/activity",
+    icon: History,
+    group: "Insights",
+    roles: ["owner", "manager"],
+  },
+  {
+    label: "Team",
+    href: "/team",
+    icon: UserCog,
+    group: "Manage",
+    roles: ["owner"],
   },
   {
     label: "Settings",
     href: "/settings",
     icon: Settings,
+    group: "Manage",
     roles: ["owner"],
   },
 ];

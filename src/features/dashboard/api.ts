@@ -65,3 +65,74 @@ export async function getDashboardSummary(businessId: string): Promise<Dashboard
     lowStockCount: row?.lowStockCount ?? 0,
   };
 }
+
+/** Chart and list data for the dashboard, limited to what the caller's role may see. */
+export async function getDashboardInsights(businessId: string): Promise<DashboardInsights> {
+  const user = await requireUser();
+
+  return withUser(user.id, async (db) => {
+    const role = await requireMembership(db, user.id, businessId);
+    const financial = FINANCIAL_ROLES.includes(role);
+    const sells = CUSTOMER_ROLES.includes(role);
+    const day = `(s.created_at at time zone 'Africa/Lagos')::date`;
+    const today = `(now() at time zone 'Africa/Lagos')::date`;
+
+    const [todayRow, daily, lastMonth, top, low, recent] = await Promise.all([
+      db.query<{ today: string }>(`select ${today}::text as today`),
+      financial
+        ? db.query<{ date: string; total: string; count: number }>(
+            `select d::date::text as date, coalesce(sum(s.total - s.amount_refunded), 0) as total, count(s.id)::int as count
+             from generate_series(${today} - 13, ${today}, interval '1 day') d
+             left join sales s on s.business_id = $1 and s.status <> 'voided' and ${day} = d::date
+             group by d order by d`,
+            [businessId],
+          )
+        : null,
+      financial
+        ? db.query<{ total: string }>(
+            `select coalesce(sum(s.total - s.amount_refunded), 0) as total from sales s
+             where s.business_id = $1 and s.status <> 'voided'
+               and date_trunc('month', s.created_at at time zone 'Africa/Lagos')
+                   = date_trunc('month', now() at time zone 'Africa/Lagos') - interval '1 month'`,
+            [businessId],
+          )
+        : null,
+      financial
+        ? db.query<{ name: string; quantity: string; revenue: string }>(
+            `select i.product_name as name, sum(i.quantity) as quantity, sum(i.line_total) as revenue
+             from sale_items i join sales s on s.business_id = i.business_id and s.id = i.sale_id
+             where s.business_id = $1 and s.status <> 'voided' and ${day} > ${today} - 30
+             group by i.product_id, i.product_name order by sum(i.line_total) desc, i.product_name limit 5`,
+            [businessId],
+          )
+        : null,
+      db.query<{ id: string; name: string; unit: string; quantity: string; threshold: string }>(
+        `select p.id, p.name, p.unit, q.quantity, p.low_stock_threshold as threshold
+         from products p
+         cross join lateral (select coalesce(sum(b.quantity), 0) as quantity from branch_stock b
+                             where b.business_id = p.business_id and b.product_id = p.id) q
+         where p.business_id = $1 and p.archived_at is null and p.track_stock and q.quantity <= p.low_stock_threshold
+         order by q.quantity, p.name limit 6`,
+        [businessId],
+      ),
+      sells
+        ? db.query<{ id: string; saleNumber: string; customerName: string | null; total: string; createdAt: string; voided: boolean }>(
+            `select s.id, s.sale_number as "saleNumber", c.name as "customerName", s.total,
+                    s.created_at as "createdAt", (s.status = 'voided') as voided
+             from sales s left join customers c on c.business_id = s.business_id and c.id = s.customer_id
+             where s.business_id = $1 order by s.created_at desc limit 5`,
+            [businessId],
+          )
+        : null,
+    ]);
+
+    return {
+      today: todayRow.rows[0].today,
+      daily: daily?.rows ?? null,
+      salesLastMonth: lastMonth ? lastMonth.rows[0].total : null,
+      topProducts: top?.rows ?? null,
+      lowStock: low.rows,
+      recentSales: recent?.rows ?? null,
+    };
+  });
+}
