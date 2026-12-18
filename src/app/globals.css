@@ -150,6 +150,13 @@ html:not(.dark) .app-shell {
     font-family: var(--font-general-sans);
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-geist), var(--font-general-sans), sans-serif;
+  }
+
   html {
     scroll-padding-top: 5rem;
   }
@@ -175,11 +182,36 @@ html:not(.dark) .app-shell {
   }
 }
 
-/* Headings: Bureau, with Fraunces supplying the characters Bureau lacks (₦, curly quotes, dashes). */
+/* Display headings and large figures. */
 @utility font-display {
-  font-family: var(--font-bureauserif), var(--font-fraunces), ui-serif, Georgia, serif;
-  font-weight: 400;
+  font-family: var(--font-geist), var(--font-general-sans), sans-serif;
+  font-weight: 600;
   letter-spacing: -0.02em;
+}
+
+/* The hero's graph-paper background: it drifts one square at a time, fading out at the edges. */
+@utility hero-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 9%, transparent) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 40%, black 35%, transparent 100%);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-grid-drift 6s linear infinite;
+  }
+}
+
+@keyframes hero-grid-drift {
+  to {
+    background-position: 3rem 3rem;
+  }
+}
+
+/* Set on <html> while the dot cursor is standing in for the pointer. */
+[data-dot-cursor],
+[data-dot-cursor] * {
+  cursor: none;
 }
 
 /* Soft gradients used on marketing and auth panels. Pair with `grain` for texture. */

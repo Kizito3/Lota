@@ -1,3 +1,4 @@
+import DotCursor from "@/components/marketing-shell/DotCursor";
 import MotionShell from "@/components/marketing-shell/MotionShell";
 import SiteFooter from "@/components/marketing-shell/SiteFooter";
 import SiteHeader from "@/components/marketing-shell/SiteHeader";
@@ -10,6 +11,7 @@ const DefaultLayout = ({ children }: { children: React.ReactNode }) => {
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <DotCursor />
       </div>
     </MotionShell>
   );
