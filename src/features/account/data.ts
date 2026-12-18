@@ -15,7 +15,8 @@ export async function ensureProfile(db: Db, user: SessionUser) {
 
 export async function loadAccount(db: Db, userId: string): Promise<Account> {
   const profile = await db.query<AccountProfile>(
-    `select id, full_name as "fullName", email, phone, avatar_url as "avatarUrl"
+    `select id, full_name as "fullName", email, phone, avatar_url as "avatarUrl",
+            marketing_opt_in_at is not null as "marketingOptIn"
      from profiles where id = $1`,
     [userId],
   );

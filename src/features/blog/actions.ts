@@ -24,10 +24,10 @@ export async function createBlogPostAction(input: BlogPostBody): Promise<ActionR
       await ensureProfile(db, user);
       const { rows } = await db.query<SavedBlogPost>(
         `insert into blog_posts
-           (slug, title, excerpt, content_md, tags, status, author_id, author_name, published_at)
-         values ($1, $2, $3, $4, $5, $6, $7, $8, case when $6 = 'published' then now() end)
+           (slug, title, excerpt, content_md, tags, status, author_id, author_name, published_at, cover_image_url)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, case when $6 = 'published' then now() end, $9)
          returning id, slug, status`,
-        [body.slug, body.title, body.excerpt, body.content, body.tags, body.status, user.id, user.name],
+        [body.slug, body.title, body.excerpt, body.content, body.tags, body.status, user.id, user.name, body.coverImageUrl || null],
       );
       const row = rows[0];
       if (!row) throw new AppError("Could not save the post.");
@@ -48,11 +48,11 @@ export async function updateBlogPostAction({ id, body: input }: UpdateBlogPostPa
       // The date a post first went live is kept when it is unpublished and published again.
       const { rows } = await db.query<SavedBlogPost>(
         `update blog_posts set
-           slug = $2, title = $3, excerpt = $4, content_md = $5, tags = $6, status = $7,
+           slug = $2, title = $3, excerpt = $4, content_md = $5, tags = $6, status = $7, cover_image_url = $8,
            published_at = case when $7 = 'published' then coalesce(published_at, now()) else published_at end
          where id = $1
          returning id, slug, status`,
-        [id, body.slug, body.title, body.excerpt, body.content, body.tags, body.status],
+        [id, body.slug, body.title, body.excerpt, body.content, body.tags, body.status, body.coverImageUrl || null],
       );
       const row = rows[0];
       if (!row) throw new AppError("Post not found.");

@@ -9,6 +9,7 @@ import { Loader2, MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import FormField from "@/components/ui/FormField";
+import { setMarketingOptIn } from "@/features/account/client-safe";
 import { authClient } from "@/library/auth/client";
 import { showError } from "@/library/toast";
 import { registerSchema, type RegisterValues } from "@/features/auth/schemas";
@@ -21,6 +22,8 @@ interface Props {
 const RegisterForm = ({ next }: Props) => {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
+  // Unticked until they choose: marketing email needs a clear yes.
+  const [wantsNews, setWantsNews] = useState(false);
   const [verifyEmail, setVerifyEmail] = useState<string | null>(null);
   const {
     register,
@@ -48,6 +51,8 @@ const RegisterForm = ({ next }: Props) => {
       setVerifyEmail(values.email);
       return;
     }
+    // The account exists either way; they can change this later from the account menu.
+    if (wantsNews) await setMarketingOptIn(true).catch(() => undefined);
     router.replace(next ?? "/onboarding");
     router.refresh();
   };
@@ -118,10 +123,30 @@ const RegisterForm = ({ next }: Props) => {
             {...register("password")}
           />
         </FormField>
+        <label className="flex items-start gap-2 text-sm text-muted-foreground">
+          <input
+            type="checkbox"
+            checked={wantsNews}
+            onChange={(event) => setWantsNews(event.target.checked)}
+            className="mt-0.5 size-4 shrink-0 accent-primary"
+          />
+          Email me product news, tips and offers (optional)
+        </label>
         <Button type="submit" disabled={submitting} className="mt-2 h-11 rounded-full">
           {submitting ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
           Create account
         </Button>
+        <p className="text-center text-xs text-muted-foreground">
+          By creating an account you agree to our{" "}
+          <Link href="/terms" target="_blank" className="underline underline-offset-4">
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" target="_blank" className="underline underline-offset-4">
+            Privacy Policy
+          </Link>
+          .
+        </p>
       </form>
 
       <p className="text-sm text-muted-foreground">

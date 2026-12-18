@@ -9,10 +9,11 @@ export const BLOG_PAGE_SIZE = 9;
 /** Tag that the admin actions expire when a post changes. */
 export const BLOG_CACHE_TAG = "blog";
 
-// About 200 words a minute, never less than a minute.
+// About 200 words a minute, never less than a minute. Same rule as `library/reading-time`.
 const READING_MINUTES = `greatest(1, ceil(coalesce(array_length(regexp_split_to_array(trim(content_md), '\\s+'), 1), 0) / 200.0))::int`;
 
-const SUMMARY_COLUMNS = `id, slug, title, excerpt, tags, author_name as "authorName",
+const SUMMARY_COLUMNS = `id, slug, title, excerpt, tags, cover_image_url as "coverImageUrl",
+  author_name as "authorName",
   published_at as "publishedAt", ${READING_MINUTES} as "readingMinutes"`;
 
 /** Published posts, newest first, one page at a time. Public, so cached until a post changes. */
@@ -61,7 +62,7 @@ export const getAdminPosts = cache(async (): Promise<AdminBlogPostSummary[]> => 
   return withUser(user.id, async (db) => {
     const { rows } = await db.query<AdminBlogPostSummary>(
       `select id, slug, title, status, author_name as "authorName",
-              published_at as "publishedAt", updated_at as "updatedAt"
+              published_at as "publishedAt", updated_at as "updatedAt", ${READING_MINUTES} as "readingMinutes"
        from blog_posts order by updated_at desc`,
     );
     return rows;
@@ -77,6 +78,7 @@ export const getAdminPost = cache(async (id: string): Promise<AdminBlogPost | nu
   return withUser(user.id, async (db) => {
     const { rows } = await db.query<AdminBlogPost>(
       `select id, slug, title, excerpt, content_md as content, tags, status,
+              cover_image_url as "coverImageUrl",
               published_at as "publishedAt"
        from blog_posts where id = $1`,
       [id],

@@ -7,10 +7,15 @@ const ACCOUNT_LINKS = [
   { label: "Sign in", href: "/login" },
 ];
 
+const LEGAL_LINKS = [
+  { label: "Terms of Service", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
+];
+
 const SiteFooter = () => {
   return (
     <footer className="border-t">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
         <div className="grid max-w-xs content-start gap-3">
           <Logo />
           <p className="text-sm text-muted-foreground">{SITE_DESCRIPTION}</p>
@@ -28,6 +33,15 @@ const SiteFooter = () => {
         <nav aria-label="Account" className="grid content-start gap-3 text-sm">
           <p className="text-muted-foreground">Account</p>
           {ACCOUNT_LINKS.map((item) => (
+            <Link key={item.href} href={item.href} className="w-fit hover:text-primary">
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <nav aria-label="Legal" className="grid content-start gap-3 text-sm">
+          <p className="text-muted-foreground">Legal</p>
+          {LEGAL_LINKS.map((item) => (
             <Link key={item.href} href={item.href} className="w-fit hover:text-primary">
               {item.label}
             </Link>

@@ -10,6 +10,7 @@ declare global {
     title: string;
     excerpt: string;
     tags: string[];
+    coverImageUrl: string | null;
     authorName: string;
     publishedAt: string;
     readingMinutes: number;
@@ -41,6 +42,7 @@ declare global {
     authorName: string;
     publishedAt: string | null;
     updatedAt: string;
+    readingMinutes: number;
   }
 
   /** A post as the admin editor loads it. */
@@ -51,6 +53,7 @@ declare global {
     excerpt: string;
     content: string;
     tags: string[];
+    coverImageUrl: string | null;
     status: BlogStatus;
     publishedAt: string | null;
   }
@@ -61,6 +64,8 @@ declare global {
     excerpt: string;
     content: string;
     tags: string[];
+    /** An https address, or empty for no image. */
+    coverImageUrl: string;
     status: BlogStatus;
   }
 

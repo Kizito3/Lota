@@ -7,6 +7,7 @@ declare global {
     email: string;
     phone: string | null;
     avatarUrl: string | null;
+    marketingOptIn: boolean;
   }
 
   interface AccountBusiness {

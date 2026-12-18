@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import { getAccount } from "@/features/account/api";
 import { getBusinessBySlug } from "@/features/businesses/api";
+import { getSessionUser } from "@/library/auth/session";
 
 type Props = {
   children: React.ReactNode;
@@ -16,8 +17,11 @@ export default async function Layout({ children, params }: Props) {
   if (!business) redirect("/app");
   if (!business.onboardingCompleted && business.role === "owner") redirect("/onboarding");
 
+  const user = await getSessionUser();
+  const viewing = user?.viewedBy ? { userId: user.id, email: user.email } : null;
+
   return (
-    <DashboardLayout business={business} account={account}>
+    <DashboardLayout business={business} account={account} viewing={viewing}>
       {children}
     </DashboardLayout>
   );

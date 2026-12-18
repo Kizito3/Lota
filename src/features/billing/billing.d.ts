@@ -1,12 +1,17 @@
 export {};
 
 declare global {
+  type BillingInterval = "monthly" | "biannually" | "annually";
+
   interface PlanOption {
     code: string;
     name: string;
     priceMonthly: string;
+    priceBiannual: string;
+    priceAnnual: string;
     maxStaff: number;
     maxProducts: number | null;
+    maxCustomers: number | null;
     maxBranches: number | null;
     features: string[];
   }
@@ -14,6 +19,7 @@ declare global {
   interface SubscriptionPayment {
     id: string;
     planName: string;
+    billingInterval: BillingInterval;
     amount: string;
     status: "pending" | "success" | "failed" | "abandoned";
     reference: string;
@@ -29,6 +35,7 @@ declare global {
   interface StartCheckoutParams {
     businessId: string;
     planCode: string;
+    interval: BillingInterval;
   }
 
   interface CheckoutLink {
@@ -63,7 +70,7 @@ declare global {
     paid_at?: string | null;
     customer?: PaystackCustomer;
     plan?: { plan_code?: string } | null;
-    metadata?: { business_id?: string; plan_code?: string } | string | null;
+    metadata?: { business_id?: string; plan_code?: string; interval?: string } | string | null;
   }
 
   interface PaystackSubscriptionData {

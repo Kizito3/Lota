@@ -38,7 +38,7 @@ const AdminBlogList = ({ posts }: Props) => {
                   {post.title}
                 </Link>
                 <p className="text-sm text-muted-foreground">
-                  /blog/{post.slug} · Edited <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
+                  /blog/{post.slug} · Edited <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time> · {post.readingMinutes} min read
                 </p>
               </div>
               <Badge variant={post.status === "published" ? "default" : "secondary"} className="rounded-full">

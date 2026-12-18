@@ -8,7 +8,8 @@ import { ensureProfile, loadAccount } from "./data";
 export const getAccount = cache(async (): Promise<Account> => {
   const user = await requireUser();
   return withUser(user.id, async (db) => {
-    await ensureProfile(db, user);
+    // A "view as" transaction is read-only, and the profile is the account owner's to create.
+    if (!user.viewedBy) await ensureProfile(db, user);
     return loadAccount(db, user.id);
   });
 });

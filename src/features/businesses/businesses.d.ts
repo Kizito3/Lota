@@ -20,6 +20,7 @@ declare global {
     status: SubscriptionStatus;
     maxBranches: number | null;
     maxProducts: number | null;
+    maxCustomers: number | null;
     maxStaff: number;
     features: string[];
     /** False once the trial or subscription has lapsed: the business can look but not add records. */
@@ -27,6 +28,7 @@ declare global {
     trialEndsAt: string | null;
     currentPeriodEnd: string | null;
     cancelAtPeriodEnd: boolean;
+    billingInterval: BillingInterval;
   }
 
   interface Business {

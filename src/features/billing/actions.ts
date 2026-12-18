@@ -28,7 +28,7 @@ export async function startCheckoutAction({ businessId, ...input }: StartCheckou
       return businessSlug(db, businessId);
     });
 
-    const url = await createCheckout({ businessId, slug, email: user.email, planCode: body.planCode, siteUrl: SITE_URL });
+    const url = await createCheckout({ businessId, slug, email: user.email, planCode: body.planCode, interval: body.interval, siteUrl: SITE_URL });
     return { url };
   });
 }
@@ -44,7 +44,7 @@ export async function verifyCheckoutAction({ businessId, reference }: VerifyChec
   });
 }
 
-/** Stops the monthly charge. Access continues until the end of the period already paid for. */
+/** Stops the automatic charge. Access continues until the end of the period already paid for. */
 export async function cancelSubscriptionAction({ businessId }: CancelSubscriptionParams): Promise<ActionResult<{ id: string }>> {
   return runAction(async (user) => {
     checkRateLimit({ name: "cancel-subscription", key: user.id, limit: 10, windowMs: HOUR_MS });

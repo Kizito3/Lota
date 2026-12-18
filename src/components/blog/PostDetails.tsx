@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import CoverImage from "@/components/ui/CoverImage";
 import FinalCta from "@/components/ui/FinalCta";
 import MarkdownContent from "@/components/ui/MarkdownContent";
 import Reveal from "@/components/ui/Reveal";
@@ -43,6 +44,8 @@ const PostDetails = ({ post, related }: Props) => {
             </p>
           </header>
         </Reveal>
+
+        {post.coverImageUrl ? <CoverImage src={post.coverImageUrl} alt="" className="mt-8 rounded-[1.75rem]" /> : null}
 
         <hr className="my-10 border-border" />
         <MarkdownContent>{post.content}</MarkdownContent>

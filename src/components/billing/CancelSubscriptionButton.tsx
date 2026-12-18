@@ -11,7 +11,7 @@ interface Props {
   accessUntil: string;
 }
 
-/** Stops the monthly charge, after asking once more. */
+/** Stops the automatic charge, after asking once more. */
 const CancelSubscriptionButton = ({ businessId, accessUntil }: Props) => {
   const router = useRouter();
   const cancel = useCancelSubscription();
@@ -27,7 +27,7 @@ const CancelSubscriptionButton = ({ businessId, accessUntil }: Props) => {
 
   return (
     <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Cancel subscription">
-      <span className="text-sm">You keep full access until {accessUntil}. Cancel the monthly charge?</span>
+      <span className="text-sm">You keep full access until {accessUntil}. Stop automatic renewal?</span>
       <Button
         type="button"
         variant="destructive"

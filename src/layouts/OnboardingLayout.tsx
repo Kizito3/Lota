@@ -2,7 +2,7 @@ import Logo from "@/components/ui/Logo";
 
 const OnboardingLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <div className="flex min-h-dvh flex-col bg-white dark:bg-background">
       <header className="px-5 py-6 sm:px-10">
         <Logo />
       </header>
