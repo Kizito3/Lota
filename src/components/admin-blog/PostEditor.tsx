@@ -7,12 +7,14 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import CoverImage from "@/components/ui/CoverImage";
 import FormField from "@/components/ui/FormField";
 import { Input } from "@/components/ui/input";
 import MarkdownContent from "@/components/ui/MarkdownContent";
 import { Textarea } from "@/components/ui/textarea";
 import { useCreateBlogPost, useUpdateBlogPost } from "@/features/blog/mutations";
 import { blogPostFormSchema, parseTags, type BlogPostFormValues } from "@/features/blog/schemas";
+import { readingMinutes } from "@/library/reading-time";
 import { slugify } from "@/library/slug";
 import { cn } from "@/library/utils";
 
@@ -45,12 +47,14 @@ const PostEditor = ({ post }: Props) => {
       excerpt: post?.excerpt ?? "",
       content: post?.content ?? "",
       tags: post?.tags.join(", ") ?? "",
+      coverImageUrl: post?.coverImageUrl ?? "",
       status: post?.status ?? "draft",
     },
   });
 
   const content = useWatch({ control, name: "content" });
   const slug = useWatch({ control, name: "slug" });
+  const coverImageUrl = useWatch({ control, name: "coverImageUrl" });
   const saving = createPost.isPending || updatePost.isPending;
 
   const titleField = register("title");
@@ -130,6 +134,26 @@ const PostEditor = ({ post }: Props) => {
               {...register("excerpt")}
             />
           </FormField>
+          <FormField
+            id="coverImageUrl"
+            label="Cover image URL"
+            optional
+            hint="A link starting with https://. A wide picture works best."
+            error={errors.coverImageUrl?.message}
+          >
+            <Input
+              id="coverImageUrl"
+              type="url"
+              inputMode="url"
+              aria-invalid={!!errors.coverImageUrl}
+              aria-describedby="coverImageUrl-message"
+              className="h-11"
+              {...register("coverImageUrl")}
+            />
+          </FormField>
+          {coverImageUrl?.startsWith("https://") ? (
+            <CoverImage src={coverImageUrl} alt="Cover preview" className="rounded-xl" />
+          ) : null}
           <FormField id="tags" label="Tags" optional hint="Separate with commas, e.g. stock, tips" error={errors.tags?.message}>
             <Input id="tags" aria-invalid={!!errors.tags} aria-describedby="tags-message" className="h-11" {...register("tags")} />
           </FormField>
@@ -139,6 +163,7 @@ const PostEditor = ({ post }: Props) => {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="content-heading" className="font-medium">
               Content
+              <span className="ml-3 text-sm font-normal text-muted-foreground">{readingMinutes(content)} min read</span>
             </h2>
             <div role="group" aria-label="Editor view" className="flex rounded-full border p-1 text-sm">
               {(["write", "preview"] as const).map((value) => (

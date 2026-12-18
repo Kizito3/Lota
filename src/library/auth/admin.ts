@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { getSessionUser, requireUser, type SessionUser } from "@/library/auth/session";
+import { getRealUser, type SessionUser } from "@/library/auth/session";
 import { AppError } from "@/library/db/errors";
 import { withUser } from "@/library/db/pool";
 
@@ -9,7 +9,7 @@ import { withUser } from "@/library/db/pool";
  * (add one with `npm run make-admin`). Asked of the database once per request.
  */
 export const isPlatformAdmin = cache(async (): Promise<boolean> => {
-  const user = await getSessionUser();
+  const user = await getRealUser();
   if (!user) return false;
 
   return withUser(user.id, async (db) => {
@@ -20,7 +20,7 @@ export const isPlatformAdmin = cache(async (): Promise<boolean> => {
 
 /** Stops the request unless a super admin is signed in. Returns that user. */
 export async function requireAdmin(): Promise<SessionUser> {
-  const user = await requireUser();
-  if (!(await isPlatformAdmin())) throw new AppError("You do not have access to this.");
+  const user = await getRealUser();
+  if (!user || !(await isPlatformAdmin())) throw new AppError("You do not have access to this.");
   return user;
 }

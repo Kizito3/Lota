@@ -36,7 +36,7 @@ const PricingPage = ({ plans }: Props) => {
             Simple prices, <span className="text-primary">in naira</span>
           </h1>
           <p className="mt-5 text-base text-muted-foreground sm:text-lg">
-            Every plan starts with a 14-day free trial. Pay monthly, and change plan whenever your business
+            Every plan starts with a 14-day free trial. Pay monthly, every 6 months or yearly, and change plan whenever your business
             changes.
           </p>
         </Reveal>

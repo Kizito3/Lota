@@ -1,5 +1,6 @@
 import "server-only";
 import pg from "pg";
+import { readViewAs } from "@/library/auth/viewAs";
 
 export type Db = pg.PoolClient;
 
@@ -63,9 +64,12 @@ export async function queryPublic<Row extends pg.QueryResultRow>(text: string, v
  * that the RLS policies read through `app.current_user_id()`.
  */
 export async function withUser<T>(userId: string, fn: (db: Db) => Promise<T>): Promise<T> {
+  // A super admin's "view as" gets a read-only transaction, so the database refuses any write.
+  const viewing = (await readViewAs())?.targetId === userId;
   const client = await connect();
   try {
-    await client.query("begin");
+    await client.query(viewing ? "begin read only" : "begin");
+    if (viewing) await client.query("select set_config('app.support_view', 'on', true)");
     await client.query("set local role naijabiz_app");
     await client.query("select set_config('app.user_id', $1, true)", [userId]);
     const result = await fn(client);

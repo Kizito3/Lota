@@ -160,5 +160,5 @@ export const getInvoice = cache(async (businessId: string, invoiceId: string): P
 /** An invoice opened from its private link, by anyone. The link's token is the only key. */
 export const getSharedInvoice = cache(async (token: string): Promise<InvoiceDetail | null> => {
   if (!UUID.test(token)) return null;
-  return loadInvoice(publicQuery, `i.share_token = $1 and i.status <> 'draft'`, [token]);
+  return loadInvoice(publicQuery, `i.share_token = $1 and i.status <> 'draft' and not app.is_business_suspended(i.business_id)`, [token]);
 });

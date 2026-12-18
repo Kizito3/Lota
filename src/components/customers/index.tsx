@@ -22,13 +22,15 @@ const CustomersList = ({ business, data, summary, filters }: Props) => {
   const base = `/app/${business.slug}/customers`;
   const money = (value: string) => formatMoney(value, business.currency);
   const filtered = !!filters.q || filters.owing;
+  const limit = business.plan?.maxCustomers ?? null;
+  const atLimit = limit !== null && summary.customerCount >= limit;
 
   const paging = new URLSearchParams();
   if (filters.q) paging.set("q", filters.q);
   if (filters.owing) paging.set("owing", "1");
 
   const cards = [
-    { label: "Customers", value: String(summary.customerCount), icon: Users },
+    { label: "Customers", value: limit === null ? String(summary.customerCount) : `${summary.customerCount} of ${limit}`, icon: Users },
     { label: "Customers who owe", value: String(summary.owingCount), icon: HandCoins },
     { label: "Total owed to you", value: money(summary.totalOwed), icon: HandCoins },
   ];
@@ -42,6 +44,19 @@ const CustomersList = ({ business, data, summary, filters }: Props) => {
         </div>
         <CustomerFormDialog businessId={business.id} />
       </div>
+
+      {atLimit ? (
+        <p role="status" className="rounded-xl border border-gold/60 bg-gold/15 p-4 text-sm">
+          You have reached the {limit} customers your {business.plan?.name} plan allows.{" "}
+          {business.role === "owner" ? (
+            <Link href={`/app/${business.slug}/billing`} className="font-medium underline underline-offset-4">
+              Upgrade to add more
+            </Link>
+          ) : (
+            "Ask the owner to upgrade to add more."
+          )}
+        </p>
+      ) : null}
 
       <dl className="grid gap-3 sm:grid-cols-3">
         {cards.map(({ label, value, icon: Icon }) => (

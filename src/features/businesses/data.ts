@@ -62,9 +62,9 @@ export async function fetchBusiness(db: Db, businessId: string, role: MemberRole
 
   const plan = await db.query<BusinessPlan>(
     `select bp.plan_code as code, p.name, bp.status, bp.max_branches as "maxBranches",
-            bp.max_products as "maxProducts", bp.max_staff as "maxStaff", bp.features,
+            bp.max_products as "maxProducts", p.max_customers as "maxCustomers", bp.max_staff as "maxStaff", bp.features,
             st.writable, st.trial_ends_at as "trialEndsAt", st.current_period_end as "currentPeriodEnd",
-            st.cancel_at_period_end as "cancelAtPeriodEnd"
+            st.cancel_at_period_end as "cancelAtPeriodEnd", st.billing_interval as "billingInterval"
      from app.business_plan($1) bp
      join plans p on p.code = bp.plan_code
      cross join app.billing_state($1) st`,

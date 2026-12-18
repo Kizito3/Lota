@@ -149,6 +149,7 @@ const PLAN_FEATURE_LABELS: Record<PlanFeature, string> = {
   advanced_analytics: "Advanced analytics",
   employee_reports: "Sales by staff member",
   priority_support: "Priority support",
+  ai_assistant: "Lota AI, which fills in records for you",
 };
 
 const ROLE_LABELS: Record<MemberRole, string> = {

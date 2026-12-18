@@ -13,6 +13,7 @@ interface Props {
 
 const limitLines = (plan: Plan) => [
   plan.maxProducts === null ? "Unlimited products" : `Up to ${formatCount(plan.maxProducts)} products`,
+  plan.maxCustomers === null ? "Unlimited customers" : `Up to ${formatCount(plan.maxCustomers)} customers`,
   plan.maxBranches === null
     ? "Unlimited branches"
     : `${formatCount(plan.maxBranches)} ${plan.maxBranches === 1 ? "branch" : "branches"}`,
@@ -37,6 +38,7 @@ const PlanCards = ({ plans }: Props) => {
           ? plan.features.filter((feature) => !previous.features.includes(feature))
           : plan.features;
         const recommended = plan.code === RECOMMENDED_PLAN;
+        const freeMonths = Math.round(12 - Number(plan.priceAnnual) / Number(plan.priceMonthly));
 
         return (
           <Reveal
@@ -64,6 +66,11 @@ const PlanCards = ({ plans }: Props) => {
                 / month
               </span>
             </p>
+            {freeMonths > 0 ? (
+              <p className={`mt-1 text-sm ${recommended ? "text-primary-foreground/75" : "text-muted-foreground"}`}>
+                or {formatMoney(plan.priceAnnual, "NGN", 0)} a year, {freeMonths} months free
+              </p>
+            ) : null}
 
             <ul
               className={`mt-6 grid gap-1 border-y py-5 text-sm ${
@@ -76,7 +83,11 @@ const PlanCards = ({ plans }: Props) => {
             </ul>
 
             <p className={`mt-5 text-sm ${recommended ? "text-primary-foreground/75" : "text-muted-foreground"}`}>
-              {previous ? `Everything in ${previous.name}, plus:` : "Includes:"}
+              {!previous
+                ? "Includes:"
+                : features.length > 0
+                  ? `Everything in ${previous.name}, plus:`
+                  : `Everything in ${previous.name}, with higher limits.`}
             </p>
             <ul className="mb-8 mt-3 grid flex-1 content-start gap-2.5 text-sm">
               {features.map((feature) => (

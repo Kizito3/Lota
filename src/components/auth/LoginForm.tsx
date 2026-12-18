@@ -76,6 +76,9 @@ const LoginForm = ({ next }: Props) => {
             {...register("password")}
           />
         </FormField>
+        <Link href="/forgot-password" className="justify-self-end text-sm font-medium text-primary underline-offset-4 hover:underline">
+          Forgot password?
+        </Link>
         <Button type="submit" disabled={submitting} className="mt-2 h-11 rounded-full">
           {submitting ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
           Sign in

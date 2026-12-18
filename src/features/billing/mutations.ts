@@ -21,7 +21,7 @@ export const useVerifyCheckout = () => {
 export const useCancelSubscription = () => {
   return useMutation<{ id: string }, ActionError, CancelSubscriptionParams>({
     mutationFn: cancelSubscription,
-    onSuccess: () => showSuccess("Subscription cancelled. You keep access until the end of the paid month."),
+    onSuccess: () => showSuccess("Subscription cancelled. You keep access until the end of the period you paid for."),
     onError: showActionError,
   });
 };

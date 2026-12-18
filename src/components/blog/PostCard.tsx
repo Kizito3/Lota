@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CoverImage from "@/components/ui/CoverImage";
 import Reveal from "@/components/ui/Reveal";
 import { formatDate } from "@/library/date";
 
@@ -27,10 +28,11 @@ const PostCard = ({ post, index = 0 }: Props) => {
           aria-hidden="true"
           className={`grain relative flex h-44 items-end overflow-hidden rounded-[1.75rem] p-5 transition-transform duration-500 group-hover:-translate-y-1 ${tone}`}
         >
+          {post.coverImageUrl ? <CoverImage src={post.coverImageUrl} alt="" fill /> : null}
           {post.tags[0] ? (
             <span
-              className={`rounded-full px-3 py-1 text-xs font-medium ${
-                dark ? "bg-primary-foreground/15 text-primary-foreground" : "bg-card/70 text-foreground"
+              className={`relative rounded-full px-3 py-1 text-xs font-medium ${
+                dark && !post.coverImageUrl ? "bg-primary-foreground/15 text-primary-foreground" : "bg-card/70 text-foreground"
               }`}
             >
               {post.tags[0]}

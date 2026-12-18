@@ -33,6 +33,10 @@ const fields = {
     .trim()
     .min(1, "Write the post.")
     .max(100_000, "This post is too long. Split it into two."),
+  coverImageUrl: z.union(
+    [z.literal(""), z.url({ protocol: /^https$/ }).max(2000)],
+    "Paste a full image address that starts with https://",
+  ),
   status: z.enum(["draft", "published"]),
 };
 
