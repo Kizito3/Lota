@@ -24,7 +24,7 @@ const FeatureBlock = ({ id, eyebrow, title, body, points, visual, tone, reverse 
   return (
     <article
       aria-labelledby={id}
-      className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
+      className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-2 lg:gap-16"
     >
       <Reveal className={reverse ? "lg:order-2" : undefined}>
         <p className="text-sm font-medium text-primary">{eyebrow}</p>

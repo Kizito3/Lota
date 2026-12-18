@@ -1,30 +1,15 @@
 import localFont from "next/font/local";
-import { Fraunces } from "next/font/google";
 
-/** Display serif for headings. One Regular weight; it has no ₦ sign, curly quotes or dashes. */
-export const bureauserif = localFont({
+/** Headings. */
+export const geist = localFont({
   src: [
-    {
-      path: "../assets/fonts/Bureauserif Regular/Bureauserif Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
+    { path: "../assets/fonts/geist-sans/Geist-Regular.otf", weight: "400", style: "normal" },
+    { path: "../assets/fonts/geist-sans/Geist-Medium.otf", weight: "500", style: "normal" },
+    { path: "../assets/fonts/geist-sans/Geist-SemiBold.otf", weight: "600", style: "normal" },
+    { path: "../assets/fonts/geist-sans/Geist-Bold.otf", weight: "700", style: "normal" },
   ],
-  variable: "--font-bureauserif",
+  variable: "--font-geist",
   display: "swap",
-  adjustFontFallback: "Times New Roman",
-});
-
-/**
- * Fills in the characters Bureau lacks (₦, ’, “, –) in headings. `latin-ext` carries ₦; the
- * browser only downloads it on pages that use one of its characters.
- */
-export const fraunces = Fraunces({
-  subsets: ["latin", "latin-ext"],
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
-  display: "swap",
-  preload: false,
 });
 
 export const generalSans = localFont({
