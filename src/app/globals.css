@@ -150,6 +150,13 @@ html:not(.dark) .app-shell {
     font-family: var(--font-general-sans);
   }
 
+  /* The dashboard's canvas reaches behind the page too, so a phone's bounce at either end of a
+     scroll does not show a second colour. */
+  html:not(.dark):has(.app-shell),
+  html:not(.dark):has(.app-shell) body {
+    background-color: #f5f7f3;
+  }
+
   h1,
   h2,
   h3,

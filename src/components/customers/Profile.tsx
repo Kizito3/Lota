@@ -82,25 +82,25 @@ const CustomerProfile = ({ business, customer }: Props) => {
         </div>
       </div>
 
-      <dl className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-2xl border bg-card p-5">
+      <dl className="grid grid-cols-2 gap-3">
+        <div className="min-w-0 rounded-2xl border bg-card p-3 sm:p-5">
           <dt className="text-sm text-muted-foreground">Owes you</dt>
-          <dd className={`text-3xl font-medium tabular-nums ${owes ? "" : "text-muted-foreground"}`}>{money(customer.outstandingBalance)}</dd>
+          <dd className={`text-lg font-medium tabular-nums [overflow-wrap:anywhere] sm:text-3xl ${owes ? "" : "text-muted-foreground"}`}>{money(customer.outstandingBalance)}</dd>
           {owes ? (
             <a
               href={`https://wa.me/${whatsapp ?? ""}?text=${encodeURIComponent(reminder)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors hover:bg-secondary"
+              className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-2xl border px-3 py-2 text-xs font-medium transition-colors hover:bg-secondary sm:rounded-full sm:px-4 sm:text-sm"
             >
               <MessageCircle className="size-4" aria-hidden="true" />
               {whatsapp ? "Remind on WhatsApp" : "Write a reminder (no phone saved)"}
             </a>
           ) : null}
         </div>
-        <div className="rounded-2xl border bg-card p-5">
+        <div className="min-w-0 rounded-2xl border bg-card p-3 sm:p-5">
           <dt className="text-sm text-muted-foreground">Total spent</dt>
-          <dd className="text-3xl font-medium tabular-nums">{money(customer.totalSpent)}</dd>
+          <dd className="text-lg font-medium tabular-nums [overflow-wrap:anywhere] sm:text-3xl">{money(customer.totalSpent)}</dd>
           <p className="mt-3 text-sm text-muted-foreground">Customer since {formatDate(customer.createdAt)}</p>
         </div>
       </dl>

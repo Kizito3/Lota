@@ -14,7 +14,7 @@ const DebtsSection = ({ report, currency, businessSlug }: Props) => {
 
   return (
     <section aria-label="Debts report" className="grid grid-cols-1 gap-6">
-      <dl className="grid gap-3 sm:grid-cols-3">
+      <dl className="grid grid-cols-2 gap-3 max-sm:[&>:first-child:nth-last-child(odd)]:col-span-2 sm:grid-cols-3">
         <Stat label="Customers owe you" value={money(report.customersOwingTotal)} hint={`${report.customersOwing.length} customer${report.customersOwing.length === 1 ? "" : "s"}`} />
         <Stat label="You owe suppliers" value={money(report.suppliersOwedTotal)} hint={`${report.suppliersOwed.length} supplier${report.suppliersOwed.length === 1 ? "" : "s"}`} />
         <Stat

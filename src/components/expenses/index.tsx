@@ -7,6 +7,7 @@ import { formatMoney } from "@/library/money";
 import { cn } from "@/library/utils";
 import DeleteExpenseButton from "./DeleteExpenseButton";
 import ExpenseFormDialog from "./ExpenseFormDialog";
+import SummaryCards from "@/components/ui/SummaryCards";
 
 interface Props {
   business: Business;
@@ -50,20 +51,7 @@ const Expenses = ({ business, data, summary, categories, filters }: Props) => {
         <ExpenseFormDialog businessId={business.id} categories={categories} today={summary.today} />
       </div>
 
-      <dl className="grid gap-3 sm:grid-cols-3">
-        {cards.map(({ label, value, icon: Icon, note }) => (
-          <div key={label} className="flex items-center gap-4 rounded-2xl border bg-card p-4">
-            <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
-              <Icon className="size-5" aria-hidden="true" />
-            </span>
-            <div>
-              <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="text-xl font-medium tabular-nums">{value}</dd>
-              {note ? <p className="text-xs text-muted-foreground">{note}</p> : null}
-            </div>
-          </div>
-        ))}
-      </dl>
+      <SummaryCards cards={cards} className="sm:grid-cols-3" />
 
       {summary.monthByCategory.length > 0 ? (
         <section aria-labelledby="breakdown-heading" className="grid gap-3 rounded-2xl border bg-card p-5">
