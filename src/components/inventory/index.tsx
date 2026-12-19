@@ -6,6 +6,7 @@ import { formatMoney } from "@/library/money";
 import { cn } from "@/library/utils";
 import ProductThumb from "./ProductThumb";
 import StockBadge from "./StockBadge";
+import SummaryCards from "@/components/ui/SummaryCards";
 
 interface Props {
   business: Business;
@@ -50,19 +51,7 @@ const Inventory = ({ business, data, summary, categories, filters }: Props) => {
         ) : null}
       </div>
 
-      <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {cards.map(({ label, value, icon: Icon }) => (
-          <div key={label} className="flex items-center gap-4 rounded-2xl border bg-card p-4">
-            <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
-              <Icon className="size-5" aria-hidden="true" />
-            </span>
-            <div>
-              <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="text-xl font-medium tabular-nums">{value}</dd>
-            </div>
-          </div>
-        ))}
-      </dl>
+      <SummaryCards cards={cards} className="sm:grid-cols-2 xl:grid-cols-4" />
 
       <form action={base} method="get" role="search" className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_12rem_12rem_auto]">
         <label className="relative block">

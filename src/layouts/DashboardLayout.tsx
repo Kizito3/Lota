@@ -31,7 +31,7 @@ const DashboardLayout = ({ business, account, viewing, children }: Props) => {
   const hasAssistant = business.plan?.features.includes("ai_assistant") ?? false;
 
   return (
-    <div className="app-shell min-h-dvh bg-background text-foreground lg:grid lg:grid-cols-[14.5rem_minmax(0,1fr)] print:block">
+    <div className="app-shell min-h-svh bg-background text-foreground lg:grid lg:grid-cols-[14.5rem_minmax(0,1fr)] print:block">
       <aside className="sticky top-0 hidden h-dvh flex-col gap-5 bg-sidebar px-4 pb-4 pt-5 lg:flex print:hidden">
         <Logo href={`/app/${business.slug}/dashboard`} tone="onDark" className="px-2" />
         <BusinessSwitcher current={current} businesses={account.businesses} />

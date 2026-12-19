@@ -72,15 +72,15 @@ const SupplierProfile = ({ business, supplier }: Props) => {
         </div>
       </div>
 
-      <dl className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-2xl border bg-card p-5">
+      <dl className="grid grid-cols-2 gap-3">
+        <div className="min-w-0 rounded-2xl border bg-card p-3 sm:p-5">
           <dt className="text-sm text-muted-foreground">You owe them</dt>
-          <dd className={`text-3xl font-medium tabular-nums ${owes ? "" : "text-muted-foreground"}`}>{money(supplier.outstandingBalance)}</dd>
+          <dd className={`text-lg font-medium tabular-nums [overflow-wrap:anywhere] sm:text-3xl ${owes ? "" : "text-muted-foreground"}`}>{money(supplier.outstandingBalance)}</dd>
           <p className="mt-3 text-sm text-muted-foreground">What you owe grows when an order is delivered, and falls when you pay.</p>
         </div>
-        <div className="rounded-2xl border bg-card p-5">
+        <div className="min-w-0 rounded-2xl border bg-card p-3 sm:p-5">
           <dt className="text-sm text-muted-foreground">Supplier since</dt>
-          <dd className="text-3xl font-medium">{formatDate(supplier.createdAt)}</dd>
+          <dd className="text-lg font-medium sm:text-3xl">{formatDate(supplier.createdAt)}</dd>
         </div>
       </dl>
 

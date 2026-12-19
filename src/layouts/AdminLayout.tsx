@@ -13,7 +13,7 @@ interface Props {
 /** The frame around the super admin pages: a sidebar on large screens and a top bar everywhere. */
 const AdminLayout = ({ user, children }: Props) => {
   return (
-    <div className="min-h-dvh bg-background lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <div className="min-h-svh bg-background lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
       <aside className="sticky top-0 hidden h-dvh flex-col gap-6 border-r bg-background px-4 py-5 lg:flex">
         <Logo href="/admin/users" className="px-2" />
         <AdminNav />

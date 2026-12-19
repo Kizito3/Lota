@@ -16,7 +16,7 @@ const ProfitSection = ({ report, currency }: Props) => {
       <p className="text-sm text-muted-foreground">
         {formatDate(report.range.from)} to {formatDate(report.range.to)}. Profit uses what each item cost when it was sold.
       </p>
-      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-3 max-sm:[&>:first-child:nth-last-child(odd)]:col-span-2 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Total sold" value={money(report.revenue)} />
         <Stat label="Cost of goods sold" value={money(report.costOfGoods)} />
         <Stat

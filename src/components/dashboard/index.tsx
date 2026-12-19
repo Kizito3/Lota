@@ -50,7 +50,7 @@ const Dashboard = ({ business, summary, insights }: Props) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 max-lg:[&>:first-child:nth-last-child(odd)]:col-span-2 lg:grid-cols-3">
         {summary.salesToday !== null ? (
           <StatCard
             label="Sales today"

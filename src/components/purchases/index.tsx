@@ -7,6 +7,7 @@ import { formatMoney } from "@/library/money";
 import { cn } from "@/library/utils";
 import NewPurchaseDialog from "./NewPurchaseDialog";
 import StatusBadge from "./StatusBadge";
+import SummaryCards from "@/components/ui/SummaryCards";
 
 interface Props {
   business: Business;
@@ -44,19 +45,7 @@ const Purchases = ({ business, data, summary, owedToSuppliers, filters, openNew 
         <NewPurchaseDialog business={business} initialOpen={openNew} />
       </div>
 
-      <dl className="grid gap-3 sm:grid-cols-3">
-        {cards.map(({ label, value, icon: Icon }) => (
-          <div key={label} className="flex items-center gap-4 rounded-2xl border bg-card p-4">
-            <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
-              <Icon className="size-5" aria-hidden="true" />
-            </span>
-            <div>
-              <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="text-xl font-medium tabular-nums">{value}</dd>
-            </div>
-          </div>
-        ))}
-      </dl>
+      <SummaryCards cards={cards} className="sm:grid-cols-3" />
 
       <form action={base} method="get" role="search" className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_12rem_auto]">
         <label className="relative block">

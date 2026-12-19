@@ -7,6 +7,7 @@ import { formatDate } from "@/library/date";
 import { formatMoney } from "@/library/money";
 import { cn } from "@/library/utils";
 import CustomerFormDialog from "./CustomerFormDialog";
+import SummaryCards from "@/components/ui/SummaryCards";
 
 interface Props {
   business: Business;
@@ -58,19 +59,7 @@ const CustomersList = ({ business, data, summary, filters }: Props) => {
         </p>
       ) : null}
 
-      <dl className="grid gap-3 sm:grid-cols-3">
-        {cards.map(({ label, value, icon: Icon }) => (
-          <div key={label} className="flex items-center gap-4 rounded-2xl border bg-card p-4">
-            <span className="grid size-10 place-items-center rounded-xl bg-accent text-accent-foreground">
-              <Icon className="size-5" aria-hidden="true" />
-            </span>
-            <div>
-              <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="text-xl font-medium tabular-nums">{value}</dd>
-            </div>
-          </div>
-        ))}
-      </dl>
+      <SummaryCards cards={cards} className="sm:grid-cols-3" />
 
       <div className="flex flex-wrap gap-2" role="group" aria-label="Show">
         <Link

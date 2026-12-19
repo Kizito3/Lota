@@ -16,7 +16,7 @@ const StockSection = ({ report, currency, businessSlug }: Props) => {
       <p className="text-sm text-muted-foreground">
         What is on your shelves right now, across all branches. Only products whose stock you track are counted.
       </p>
-      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <dl className="grid grid-cols-2 gap-3 max-sm:[&>:first-child:nth-last-child(odd)]:col-span-2 sm:grid-cols-2 lg:grid-cols-3">
         <Stat label="Stock at cost" value={money(report.costValue)} hint="What you paid for it" />
         <Stat label="Stock at selling price" value={money(report.retailValue)} hint="What it sells for" />
         <Stat label="Profit if all sold" value={money(report.potentialProfit)} negative={Number(report.potentialProfit) < 0} />
