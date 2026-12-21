@@ -24,7 +24,7 @@ const Hero = () => {
           <Reveal y={32}>
             <h1
               id="hero-heading"
-              className="mx-auto max-w-3xl font-display text-[2.75rem] sm:text-6xl lg:text-[4.5rem]"
+              className="mx-auto max-w-3xl font-display text-[2.5rem] lg:tracking-tighter tracking-tighter sm:text-6xl lg:text-[4.5rem]"
             >
               Run your business smarter. Know your <span className="font-display text-primary">numbers</span>.
             </h1>
@@ -60,7 +60,7 @@ const Hero = () => {
         <div className="absolute inset-x-0 top-0 h-[22rem] sm:h-[26rem]">
           <HeroRibbon />
         </div>
-        <div className="relative mx-auto max-w-5xl px-5 pt-28 sm:px-8 sm:pt-10">
+        <div className="relative mx-auto max-w-5xl px-5 pt-10 sm:px-8 sm:pt-10">
           <ScrollTilt>
             <ProductPreview />
           </ScrollTilt>
