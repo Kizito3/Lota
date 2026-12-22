@@ -22,6 +22,12 @@ declare global {
     updatedAt: string;
   }
 
+  /** What the sitemap lists about a published post. */
+  interface SitemapPost {
+    slug: string;
+    updatedAt: string;
+  }
+
   interface GetBlogPostsParams {
     page?: number;
   }

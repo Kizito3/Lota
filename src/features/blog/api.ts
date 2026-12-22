@@ -56,6 +56,18 @@ export const getPublishedPostBySlug = unstable_cache(
   { tags: [BLOG_CACHE_TAG], revalidate: 300 },
 );
 
+/** Address and last edit of every published post, for the sitemap. */
+export const getSitemapPosts = unstable_cache(
+  async (): Promise<SitemapPost[]> =>
+    queryPublic<SitemapPost>(
+      `select slug, updated_at as "updatedAt"
+       from blog_posts where status = 'published'
+       order by published_at desc, id`,
+    ),
+  ["blog-sitemap"],
+  { tags: [BLOG_CACHE_TAG], revalidate: 300 },
+);
+
 /** Every post, drafts included, most recently edited first. Super admins only. */
 export const getAdminPosts = cache(async (): Promise<AdminBlogPostSummary[]> => {
   const user = await requireAdmin();
