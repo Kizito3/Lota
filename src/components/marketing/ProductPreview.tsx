@@ -1,4 +1,5 @@
 import { AlertTriangle, BarChart3, LayoutDashboard, Package, ReceiptText, Users } from "lucide-react";
+import ScaleToFit from "./ScaleToFit";
 
 const NAV = [
   { label: "Dashboard", icon: LayoutDashboard, active: true },
@@ -32,9 +33,9 @@ const RECENT = [
  */
 const ProductPreview = () => {
   return (
-    <figure className="@container relative -mx-3 max-w-[60rem] sm:mx-auto sm:w-full">
-      <div aria-hidden="true" className="relative aspect-[640/446] sm:aspect-[960/430]">
-        <div className="absolute top-0 left-0 w-[40rem] origin-top-left overflow-hidden rounded-[1.25rem] border bg-card text-left shadow-2xl shadow-primary/15 [transform:scale(tan(atan2(100cqw,40rem)))] sm:w-[60rem] sm:[transform:scale(tan(atan2(100cqw,60rem)))]">
+    <figure className="relative -mx-3 max-w-[60rem] sm:mx-auto sm:w-full">
+      <ScaleToFit className="aspect-[640/446] sm:aspect-[960/430]" contentClassName="w-[40rem] sm:w-[60rem]">
+        <div className="overflow-hidden rounded-[1.25rem] border bg-card text-left shadow-2xl shadow-primary/15">
           <div className="flex items-center gap-1.5 border-b px-4 py-3">
             <span className="size-2.5 rounded-full bg-border" />
             <span className="size-2.5 rounded-full bg-border" />
@@ -121,7 +122,7 @@ const ProductPreview = () => {
             </div>
           </div>
         </div>
-      </div>
+      </ScaleToFit>
       <figcaption className="sr-only">
         The LOTA dashboard: today&apos;s sales, money customers owe, low-stock products, a
         weekly revenue chart and recent sales.
