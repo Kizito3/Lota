@@ -13,6 +13,7 @@ import { blogPostSchema } from "./schemas";
 function refreshPublicBlog() {
   updateTag(BLOG_CACHE_TAG);
   revalidatePath("/blog", "layout");
+  revalidatePath("/sitemap.xml");
 }
 
 export async function createBlogPostAction(input: BlogPostBody): Promise<ActionResult<SavedBlogPost>> {
