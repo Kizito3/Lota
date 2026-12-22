@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import { MARKETING_NAV } from "@/constants";
 import { cn } from "@/library/utils";
+import MobileMenu from "./MobileMenu";
 
 /** Ignore movements smaller than this, so a trembling trackpad does not make the bar flicker. */
 const SCROLL_STEP = 6;
@@ -30,7 +30,7 @@ const SiteHeader = () => {
         return;
       } else {
         // Stays put while the small-screen menu is open.
-        setHidden(y > last && !document.querySelector("header details[open]"));
+        setHidden(y > last && !document.getElementById("mobile-menu"));
       }
       last = y;
     };
@@ -45,7 +45,7 @@ const SiteHeader = () => {
       // Tabbing into a hidden bar brings it back.
       onFocus={() => setHidden(false)}
       className={cn(
-        "sticky top-0 z-40 bg-white transition-[translate,box-shadow] duration-300 motion-reduce:transition-none dark:bg-background",
+        "group/header sticky top-0 z-40 bg-white transition-[translate,box-shadow] duration-300 motion-reduce:transition-none dark:bg-background",
         hidden && "-translate-y-full",
         // No shadow at the top of the page, or while hidden, when its edge would still show.
         scrolled && !hidden && "shadow-[0_6px_24px_-8px_rgb(0_0_0/0.14)]",
@@ -73,36 +73,12 @@ const SiteHeader = () => {
         <div className="ml-auto flex items-center gap-2 md:ml-0">
           <Link
             href="/register"
-            className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold whitespace-nowrap md:h-12 md:px-6 text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold whitespace-nowrap md:h-12 md:px-6 text-primary-foreground transition-colors group-has-[#mobile-menu]/header:invisible hover:bg-primary/90"
           >
             Try it free
           </Link>
 
-          {/* Small screens: a native disclosure keeps the menu usable without JavaScript. */}
-          <details className="group relative md:hidden">
-            <summary className="grid size-9 cursor-pointer list-none place-items-center rounded-full hover:bg-secondary [&::-webkit-details-marker]:hidden">
-              <Menu className="size-5" aria-hidden="true" />
-              <span className="sr-only">Menu</span>
-            </summary>
-            <nav
-              aria-label="Mobile"
-              className="absolute right-0 top-11 grid w-56 gap-1 rounded-2xl border bg-card p-2 shadow-lg"
-            >
-              {MARKETING_NAV.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  scroll={false}
-                  className="rounded-lg px-3 py-2.5 text-sm hover:bg-secondary"
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <Link href="/login" className="rounded-lg px-3 py-2.5 text-sm hover:bg-secondary">
-                Sign in
-              </Link>
-            </nav>
-          </details>
+          <MobileMenu />
         </div>
       </div>
     </header>
