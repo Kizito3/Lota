@@ -20,18 +20,18 @@ This is production software, not a prototype. A loosely worded prompt ("add an o
 
 ## 1. Put each thing in its layer
 
-| Layer      | Folder                     | Job                                                                                                                              |
-| ---------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Routes     | `src/app/**`               | Folders are URLs. Each route has a `page.tsx`. Route groups (`(default)`, `(app)`, `(auth)`, `(admin)`, `(onboarding)`) hold `layout.tsx`, `loading.tsx`, `error.tsx`. |
-| Layouts    | `src/layouts/`             | The persistent frame around a group of pages. A group's `layout.tsx` renders it around `children`.                              |
-| Pages      | `src/app/**/page.tsx`      | One screen. An async server component: reads `params`/`searchParams`, loads data from `features/*`, exports metadata, renders JSON-LD, composes one component. |
-| Components | `src/components/<domain>/` | The pieces that make up a page, grouped by domain. `index.tsx` is the entry the page renders.                                   |
-| UI         | `src/components/ui/`       | Reusable primitives and shared pieces (buttons, inputs, `JsonLD`, `loading-states`).                                            |
-| Features   | `src/features/<domain>/`   | **All data access, server actions, and the types for them** (see Rules 2–3).                                                    |
+| Layer      | Folder                     | Job                                                                                                                                                                                                                         |
+| ---------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Routes     | `src/app/**`               | Folders are URLs. Each route has a `page.tsx`. Route groups (`(default)`, `(app)`, `(auth)`, `(admin)`, `(onboarding)`) hold `layout.tsx`, `loading.tsx`, `error.tsx`.                                                      |
+| Layouts    | `src/layouts/`             | The persistent frame around a group of pages. A group's `layout.tsx` renders it around `children`.                                                                                                                          |
+| Pages      | `src/app/**/page.tsx`      | One screen. An async server component: reads `params`/`searchParams`, loads data from `features/*`, exports metadata, renders JSON-LD, composes one component.                                                              |
+| Components | `src/components/<domain>/` | The pieces that make up a page, grouped by domain. `index.tsx` is the entry the page renders.                                                                                                                               |
+| UI         | `src/components/ui/`       | Reusable primitives and shared pieces (buttons, inputs, `JsonLD`, `loading-states`).                                                                                                                                        |
+| Features   | `src/features/<domain>/`   | **All data access, server actions, and the types for them** (see Rules 2–3).                                                                                                                                                |
 | Library    | `src/library/`             | `db/` (pool, RLS, errors), `auth/` (Neon Auth, session, view-as), `seo.ts`, `actions.ts` (`runAction`), money/phone/date/slug helpers, `storage.ts` (R2), `gemini.ts`, `paystack.ts`, `rate-limit.ts`, `types/global.d.ts`. |
-| Contexts   | `src/contexts/`            | Client providers mounted once in `AppProvider` (Sonner toaster, theme, React Query).                                            |
-| Proxy      | `src/proxy.ts`             | Route protection (Next 16's replacement for `middleware.ts`).                                                                   |
-| Migrations | `db/migrations/`           | Ordered `*.sql` files: schema, RLS policies, and the PostgreSQL functions that hold write logic.                                |
+| Contexts   | `src/contexts/`            | Client providers mounted once in `AppProvider` (Sonner toaster, theme, React Query).                                                                                                                                        |
+| Proxy      | `src/proxy.ts`             | Route protection (Next 16's replacement for `middleware.ts`).                                                                                                                                                               |
+| Migrations | `db/migrations/`           | Ordered `*.sql` files: schema, RLS policies, and the PostgreSQL functions that hold write logic.                                                                                                                            |
 
 ## 2. Data access is server-first and goes straight to Postgres. This is the most important rule.
 
@@ -57,7 +57,7 @@ This is production software, not a prototype. A loosely worded prompt ("add an o
 - `useEffect` fetching, React Query, or `useSWR` to load page content.
 - Making a page a client component so it can fetch.
 
-If unsure: *does the page need this data to render?* Yes → server read in `api.ts`. No, it is a browser action → `client-safe.ts` / `mutations.ts`.
+If unsure: _does the page need this data to render?_ Yes → server read in `api.ts`. No, it is a browser action → `client-safe.ts` / `mutations.ts`.
 
 ## 3. The feature convention: `features/<domain>/`
 
@@ -69,10 +69,11 @@ src/features/<domain>/
   actions.ts        server actions ("use server"): runAction + withUser + SQL functions
   data.ts           shared server-side DB helpers reused by api.ts and actions.ts (e.g. requireMembership)
   <domain>.d.ts     every type for this domain (ambient global; starts with `export {}` + `declare global`)
-  validation.ts     zod schemas for action input (or schemas.ts)
-  client-safe.ts    browser-callable helpers (only if needed)
-  queries.ts        React Query read hooks for browser state (only if needed)
-  mutations.ts      React Query mutation hooks (only if needed)
+  validation.ts     SERVER zod schemas for action input: "server-only", uses @/library/validation helpers
+  schemas.ts        CLIENT/SHARED zod schemas (forms + rules shared with actions); never server-only
+  client-safe.ts    plain browser-callable calls (no React Query) — only if needed
+  queries.ts        React Query read hooks (when the UI needs cache/loading state) — only if needed
+  mutations.ts      React Query mutation hooks (optimistic updates, toasts) — only if needed
 ```
 
 Rules:
@@ -82,13 +83,15 @@ Rules:
 - **Type everything in `<domain>.d.ts`, not inline.** Keep names unique per domain (`GetSalesParams`, `SaleDetail`) so globals don't collide. Only app-wide types go in `library/types/global.d.ts`.
 - **Writes return `ActionResult<T>`**; reads return plain, serializable data (timestamps are ISO strings — see `library/db/pool.ts`).
 - **Do not invent tables, columns, or SQL functions.** If the schema or a function you need was not given to you, read `db/migrations/*.sql`. If it genuinely isn't there, add a new migration (Rule 4) — do not fake data or build mock servers.
+- **`validation.ts` vs `schemas.ts`.** `schemas.ts` holds zod schemas that are **safe on both client and server** — it must never import `"server-only"` or any server-only module, so a form component can import it. Use it for `react-hook-form` form schemas, and for validation whose rules are **shared** between the form and the server action (see `blog`: one `fields` object yields a form schema with string inputs and a server schema with coerced types, and the action imports the latter). `validation.ts` is **server-only** (`import "server-only"`): use it when the input validation needs server-only helpers (`@/library/validation`, `@/library/storage`) or must never reach the browser. Rule of thumb: shared or form-facing rules → `schemas.ts`; strictly server-side input validation → `validation.ts`. Never put `"server-only"` in `schemas.ts`.
+- **`client-safe.ts` vs `queries.ts`/`mutations.ts`.** Use `client-safe.ts` for a plain browser call. Reach for `queries.ts` / `mutations.ts` only when the UI needs React Query's cache, loading, or optimistic state.
 
 ## 4. Database, security, and RLS
 
 The data layer is `src/library/db/pool.ts`. **Do not bypass it.**
 
-- **`withUser(userId, fn)`** runs `fn` in one transaction *as the signed-in user*: it switches to the non-owner `naijabiz_app` role (`set local role`) and sets `app.user_id`, so **RLS policies filter every row automatically** by the current user's business memberships. A super admin's "view as" opens the transaction `read only`, so the database physically refuses writes.
-- **`queryPublic(text, values)`** runs a single query *outside* any user context — for public reference data only (e.g. plans) and for trusted server-only paths (e.g. the Paystack webhook).
+- **`withUser(userId, fn)`** runs `fn` in one transaction _as the signed-in user_: it switches to the non-owner `naijabiz_app` role (`set local role`) and sets `app.user_id`, so **RLS policies filter every row automatically** by the current user's business memberships. A super admin's "view as" opens the transaction `read only`, so the database physically refuses writes.
+- **`queryPublic(text, values)`** runs a single query _outside_ any user context — for public reference data only (e.g. plans) and for trusted server-only paths (e.g. the Paystack webhook).
 - **Multi-tenancy is enforced by RLS, not by app code.** Tables are keyed by `business_id`; policies (`db/migrations/002_security.sql` and later) decide what the `naijabiz_app` role may see or change. Writing `WHERE business_id = …` in your query is good hygiene, but the database is the backstop — never rely on app-level filtering alone.
 - **Write logic lives in PostgreSQL functions** (`app.create_sale`, `app.void_sale`, `app.create_invoice`, …) so that stock, payments, debt, and audit logs all change atomically in one transaction, with row locking for concurrency. Call them from actions with `select app.fn(...)`. Keep this logic in SQL where integrity demands atomicity; keep orchestration/validation in the action.
 - **Migrations** are ordered `db/migrations/NNN_name.sql`, applied once each by `npm run migrate`. They are **forward-only (no down migrations)** — write them to be safe to run on a live database. A new schema change is a new numbered file; never edit an already-applied migration.
@@ -187,16 +190,19 @@ Next.js 16 (App Router, Turbopack, React Compiler on) · React 19 · TypeScript 
 ## Commands
 
 ```bash
-npm run dev        # Next dev server (http://localhost:3000)
-npm run build      # production build + full type-check
-npm run start      # serve the production build
-npm run lint       # ESLint (eslint-config-next)
-npm run migrate    # apply db/migrations/*.sql once each (needs DATABASE_URL)
-npm run make-admin # promote a user to platform admin
-npx tsc --noEmit   # type-check only
+npm run dev          # Next dev server (http://localhost:3000)
+npm run build        # production build + full type-check
+npm run start        # serve the production build
+npm run lint         # ESLint (eslint-config-next)
+npm run format       # auto-format the whole repo with Prettier
+npm run format:check # check formatting without changing files (used in CI)
+npm run test:db      # DB-level tests against a throwaway database (see db/tests/README.md)
+npm run migrate      # apply db/migrations/*.sql once each (needs DATABASE_URL)
+npm run make-admin   # promote a user to platform admin
+npx tsc --noEmit     # type-check only
 ```
 
-Verify changes with `npm run build` and `npm run lint`.
+Verify changes with `npm run build` and `npm run lint`. Formatting is Prettier's job (`npm run format`) and is enforced automatically on commit by a Husky + lint-staged pre-commit hook.
 
 ## Environment variables
 
@@ -248,3 +254,4 @@ scripts/                  migrate.mjs, make-admin.mjs
 - Components, layouts, and contexts are PascalCase `.tsx` (`const X = () => {}` + `export default X`). Route files (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`) use `export default function`. Service files (`api.ts`, `actions.ts`, `data.ts`) use named exports.
 - Folders are lowercase kebab-case, except route groups in parentheses and dynamic segments in brackets.
 - SQL: lowercase keywords, snake_case columns; alias to camelCase in the query (`total_spent as "totalSpent"`) so rows match the TypeScript types.
+- Formatting is automated: **Prettier** (`.prettierrc`: 100 cols, double quotes, semicolons, 2-space indent, trailing commas) runs on every commit via a **Husky + lint-staged** pre-commit hook. Line endings are normalised to LF (`.gitattributes` + `.editorconfig`). Don't hand-format — let Prettier do it.

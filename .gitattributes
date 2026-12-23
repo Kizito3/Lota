@@ -1,0 +1,14 @@
+# Normalise line endings to LF for everyone, so Windows and macOS/Linux don't fight over them.
+* text=auto eol=lf
+
+# Binary assets: never touch their contents.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
