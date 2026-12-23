@@ -48,3 +48,39 @@ jobs:
       - run: npm run test:db
         env:
           TEST_DATABASE_URL: postgres://postgres:test@localhost:5432/postgres
+
+  # Builds the app for production so compile/prerender errors are caught before merge. `next build`
+  # prerenders public pages (e.g. /pricing) that read the database and evaluates the auth route, so
+  # the job gives it a throwaway migrated database and dummy auth config — none of it touches Neon.
+  build:
+    name: Production build
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://postgres:test@localhost:5432/postgres
+      NEON_AUTH_BASE_URL: https://example.invalid/auth
+      NEON_AUTH_COOKIE_SECRET: ci-build-only-dummy-cookie-secret-0123456789
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Stub the Neon-owned table, then run the real migrations (which also seed the plans that
+      # /pricing prerenders), then build.
+      - run: node scripts/prepare-ci-db.mjs
+      - run: npm run migrate
+      - run: npm run build
