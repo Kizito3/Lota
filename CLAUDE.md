@@ -70,7 +70,7 @@ src/features/<domain>/
   data.ts           shared server-side DB helpers reused by api.ts and actions.ts (e.g. requireMembership)
   <domain>.d.ts     every type for this domain (ambient global; starts with `export {}` + `declare global`)
   validation.ts     SERVER zod schemas for action input: "server-only", uses @/library/validation helpers
-  schemas.ts        CLIENT zod schemas for browser forms (react-hook-form); string fields; NOT server-only
+  schemas.ts        CLIENT/SHARED zod schemas (forms + rules shared with actions); never server-only
   client-safe.ts    plain browser-callable calls (no React Query) — only if needed
   queries.ts        React Query read hooks (when the UI needs cache/loading state) — only if needed
   mutations.ts      React Query mutation hooks (optimistic updates, toasts) — only if needed
@@ -83,7 +83,7 @@ Rules:
 - **Type everything in `<domain>.d.ts`, not inline.** Keep names unique per domain (`GetSalesParams`, `SaleDetail`) so globals don't collide. Only app-wide types go in `library/types/global.d.ts`.
 - **Writes return `ActionResult<T>`**; reads return plain, serializable data (timestamps are ISO strings — see `library/db/pool.ts`).
 - **Do not invent tables, columns, or SQL functions.** If the schema or a function you need was not given to you, read `db/migrations/*.sql`. If it genuinely isn't there, add a new migration (Rule 4) — do not fake data or build mock servers.
-- **`validation.ts` vs `schemas.ts` — keep the split.** `validation.ts` is **server-side** (`"server-only"`): it validates a server action's input and uses the shared coercing helpers in `@/library/validation` (`money`, `quantity`, `optionalText`, …). `schemas.ts` is **client-side**: zod schemas for `react-hook-form`, whose fields are strings (form inputs) and whose `z.infer` types the form. A feature may have one, both, or neither. Never put `"server-only"` in `schemas.ts`, and never import a form schema's types into a server action.
+- **`validation.ts` vs `schemas.ts`.** `schemas.ts` holds zod schemas that are **safe on both client and server** — it must never import `"server-only"` or any server-only module, so a form component can import it. Use it for `react-hook-form` form schemas, and for validation whose rules are **shared** between the form and the server action (see `blog`: one `fields` object yields a form schema with string inputs and a server schema with coerced types, and the action imports the latter). `validation.ts` is **server-only** (`import "server-only"`): use it when the input validation needs server-only helpers (`@/library/validation`, `@/library/storage`) or must never reach the browser. Rule of thumb: shared or form-facing rules → `schemas.ts`; strictly server-side input validation → `validation.ts`. Never put `"server-only"` in `schemas.ts`.
 - **`client-safe.ts` vs `queries.ts`/`mutations.ts`.** Use `client-safe.ts` for a plain browser call. Reach for `queries.ts` / `mutations.ts` only when the UI needs React Query's cache, loading, or optimistic state.
 
 ## 4. Database, security, and RLS

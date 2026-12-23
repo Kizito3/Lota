@@ -9,7 +9,7 @@
     "lint": "eslint",
     "migrate": "node scripts/migrate.mjs",
     "make-admin": "node scripts/make-admin.mjs",
-    "test:db": "node --test \"db/tests/**/*.test.mjs\"",
+    "test:db": "node --env-file-if-exists=.env.test --test --test-concurrency=1 \"db/tests/**/*.test.mjs\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky"

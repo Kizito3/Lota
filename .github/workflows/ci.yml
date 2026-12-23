@@ -1,0 +1,50 @@
+name: CI
+
+# Runs on every pull request, and on pushes to main, so broken code is caught before it merges.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  # Fast checks that need no database or secrets: lint + TypeScript type-check.
+  verify:
+    name: Lint & type-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+
+  # Runs the DB-level tests against a disposable PostgreSQL that GitHub spins up for this job only.
+  # It is thrown away when the job ends, so it never touches Neon.
+  db-tests:
+    name: Database tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run test:db
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@localhost:5432/postgres
